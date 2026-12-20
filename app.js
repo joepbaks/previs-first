@@ -98,9 +98,10 @@ function mapSVG(s,local,all=false) {
     '<clipPath id="clip'+id+'"><rect x="'+X(0)+'" y="'+Y(0)+'" width="'+w*scale+'" height="'+h*scale+'"/></clipPath></defs>'+
     '<rect width="490" height="252" rx="6" fill="#0b151c"/><g clip-path="url(#clip'+id+')">'+
     '<path d="M0 0H490V252H0Z" fill="url(#grid'+id+')"/>'
+  let labels=''
   for(const [label,x,y,a,b] of project.set.anchors){
-    svg+='<rect x="'+X(x)+'" y="'+Y(y)+'" width="'+a*scale+'" height="'+b*scale+'" fill="#213743" stroke="#49606c"/>'+
-     '<text x="'+X(x+.15)+'" y="'+(Y(y)-5)+'" font-family="monospace" font-size="10" fill="#b4c8d4">'+esc(label)+'</text>'
+    svg+='<rect x="'+X(x)+'" y="'+Y(y)+'" width="'+a*scale+'" height="'+b*scale+'" fill="#213743" stroke="#49606c"/>'
+    labels+='<text x="'+Math.min(490-7*label.length,X(x+.15))+'" y="'+Math.max(12,Y(y)-5)+'" font-family="monospace" font-size="10" fill="#b4c8d4">'+esc(label)+'</text>'
   }
   const pos=p=>X(p[0])+','+Y(p[1])
   if(!all) svg+='<polygon fill="#75e2d6" opacity=".13" points="'+pos(cam)+' '+edge(theta-angle*Math.PI/360)+' '+edge(theta+angle*Math.PI/360)+'"/>'+
@@ -112,7 +113,7 @@ function mapSVG(s,local,all=false) {
       svg+='<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-dasharray="'+(i?'5 3':'2 4')+'" opacity=".72"/>'
     }
   }
-  svg+='</g><g transform="translate('+X(cx)+' '+Y(cy)+') rotate('+theta*180/Math.PI+')"><path d="M11 0L-7 -6L-4 0L-7 6Z" fill="#f3f8ff" stroke="#0b151c"/></g>'
+  svg+='</g>'+labels+'<g transform="translate('+X(cx)+' '+Y(cy)+') rotate('+theta*180/Math.PI+')"><path d="M11 0L-7 -6L-4 0L-7 6Z" fill="#f3f8ff" stroke="#0b151c"/></g>'
   actors.forEach((a,i)=>{
     const coincides=actors.some((b,j)=>j<i&&Math.hypot(a[0]-b[0],a[1]-b[1])*scale<10)
     svg+='<circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="'+(coincides?10:6.5)+'" fill="'+(coincides?'none':palette[i])+'" stroke="'+(coincides?palette[i]:'#071017')+'" stroke-width="2"><title>'+esc(project.cast[i].name)+'</title></circle>'
@@ -155,8 +156,10 @@ function draw(f,refresh=false){
     $('state').value=s.state||'Open'
     $('note').value=s.note||''
     for(const id of ['strip','segments'])[...$(id).children].forEach((b,j)=>b.classList.toggle('current',i===j))
-    const thumb=$('strip').children[i], strip=$('strip')
+    for(const strip of [$('strip'),$('segments')]){
+    const thumb=strip.children[i]
     if(thumb.offsetLeft<strip.scrollLeft||thumb.offsetLeft+thumb.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=thumb.offsetLeft
+    }
   }
   $('seek').value=at
   setText('tc',tc(at)+' / '+tc(end))
@@ -173,7 +176,8 @@ function strip(){
     preview.append(el('span','mono '+(s.state==='Approved'?'ok':s.state==='Retake'?'bad':''),s.id+' / '+fmt(s.frames/project.fps)+'s'),el('strong','',s.title))
     b.append(art(s),preview)
     b.title=s.state||'Open'
-    segment.style.flex=s.frames+' 1 0'
+    segment.style.flex=(shots.length>12?1:s.frames)+' 1 0'
+    segment.title=s.id+' · '+s.title
     b.onclick=segment.onclick=()=>jump(s.start)
     b.classList.toggle('current',i===index)
     $('strip').append(b)

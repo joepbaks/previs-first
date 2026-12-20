@@ -60,3 +60,6 @@ dialog{background:var(--bg);color:white;width:min(820px,95vw);border:1px solid v
 #frame .art{width:auto;height:100%;max-width:100%}
 #frame .art:has(.sheet){width:100%;height:auto}
 @media(max-width:660px){#frame .art:has(.sheet){width:auto;height:100%}}
+#segments{position:relative;overflow-x:auto;scrollbar-width:thin}
+#segments button{min-width:15px}
+@media(max-width:660px){#segments button{min-width:20px}}
