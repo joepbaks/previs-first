@@ -56,3 +56,7 @@ dialog{background:var(--bg);color:white;width:min(820px,95vw);border:1px solid v
 #fields input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
 #fields textarea{height:70px}#fields fieldset{border:1px solid var(--rule);margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 13px}
 #fields fieldset label:first-of-type{grid-column:1/-1}#fields legend{color:var(--gold);padding:0 8px}#formErrors{color:var(--red)}
+.art.blank svg{width:100%;height:100%;position:absolute;inset:0}
+#frame .art{width:auto;height:100%;max-width:100%}
+#frame .art:has(.sheet){width:100%;height:auto}
+@media(max-width:660px){#frame .art:has(.sheet){width:auto;height:100%}}

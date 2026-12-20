@@ -16,12 +16,55 @@ const tc=f=>Previs.time(f,project.fps)
 const setText=(id,value)=>$(id).textContent=value
 const notice=msg=>setText('status',msg)
 const slug=()=>project.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60)||'project'
+// Rectilinear guide. The plan has no height track, so every marker is a
+// 1.7 m stand-in. This shows overlap and direction before artwork exists.
+function lens(s,local){
+  const [a,b]=project.format.split(':').map(Number),width=300,height=width*b/a
+  const [c,...actors]=Previs.sample(s,local)
+  const [cx,cy,tx,ty,fov]=c,theta=Math.atan2(ty-cy,tx-cx)
+  const fx=Math.cos(theta),fy=Math.sin(theta),focal=150/Math.tan(fov*Math.PI/360)
+  const horizon=.43*height
+  const view=([x,y])=>[(x-cx)*fx+(y-cy)*fy,(y-cy)*fx-(x-cx)*fy]
+  const xy=([d,off],z=0)=>[150+off*focal/d,horizon+(1.48-z)*focal/d]
+  const line=(a,b,color,stroke=1)=>{
+    let A=view(a),B=view(b)
+    if(A[0]<.1&&B[0]<.1)return ''
+    if(A[0]>B[0])[A,B]=[B,A]
+    if(A[0]<.1)A=[.1,A[1]+(B[1]-A[1])*(.1-A[0])/(B[0]-A[0])]
+    return '<path d="M'+xy(A)+'L'+xy(B)+'" fill="none" stroke="'+color+'" stroke-width="'+stroke+'"/>'
+  }
+  let svg='<svg viewBox="0 0 300 '+height+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Approximate view from the camera">'+
+    '<rect width="300" height="'+height+'" fill="#0a151f"/><rect y="'+horizon+'" width="300" height="'+height+'" fill="#142b35"/>'
+  const [w,h]=project.set.size,step=Math.max(1,Math.ceil(Math.max(w,h)/35))
+  for(let x=0;x<=w;x+=step)svg+=line([x,0],[x,h],'#294857')
+  for(let y=0;y<=h;y+=step)svg+=line([0,y],[w,y],'#294857')
+  for(const [name,x,y,w,h] of project.set.anchors){
+    const corners=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]
+    corners.forEach((a,j)=>{svg+=line(a,corners[(j+1)%4],'#50757c',1.4)})
+    const v=view([x+w/2,y+h/2])
+    if(v[0]>.1){
+      const point=xy(v)
+      svg+='<text x="'+point[0]+'" y="'+point[1]+'" text-anchor="middle" fill="#aac8cb" font-size="9" font-family="monospace">'+esc(name)+'</text>'
+    }
+  }
+  const tracks=actors.map((a,i)=>({v:view(a),i})).sort((a,b)=>b.v[0]-a.v[0])
+  for(const {v,i} of tracks){
+    if(v[0]<.1)continue
+    const [x,y]=xy(v),size=focal/v[0]
+    svg+='<g transform="translate('+x+' '+y+') scale('+size+')" stroke="#061219" stroke-width=".025" fill="'+palette[i]+'">'+
+      '<ellipse rx=".36" ry=".055" opacity=".33"/><circle cy="-1.56" r=".14"/>'+
+      '<path d="M-.16 0L-.18 -.75L-.25 -1.24Q-.25 -1.4 0 -1.4Q.25 -1.4 .25 -1.24L.18 -.75L.16 0H.045L0 -.63L-.045 0Z"/></g>'
+    svg+='<text x="'+x+'" y="'+(y-1.74*size-6)+'" font-family="monospace" font-size="11" fill="'+palette[i]+'" text-anchor="middle">'+esc(project.cast[i].name)+'</text>'
+  }
+  return svg+'<path d="M100 0V'+height+'M200 0V'+height+'M0 '+height/3+'H300M0 '+height*2/3+'H300" stroke="#d3f8ff" stroke-width=".6" opacity=".17"/><text x="10" y="'+(height-13)+'" fill="#b7d9e2" font-family="monospace" font-size="9">ROUGH VIEW / '+Math.round(fov)+'°</text></svg>'
+}
+
 function art(s) {
   const card=el('div','art')
   card.style.aspectRatio=project.format.replace(':',' / ')
   if(!Previs.illustrated(s)){
     card.classList.add('blank')
-    card.textContent='FRAME '+s.id
+    card.innerHTML=lens(s,Math.floor(s.frames/2))
     return card
   }
   const img=el('img')
@@ -120,6 +163,7 @@ function draw(f,refresh=false){
   const pts=Previs.sample(s,at-s.start)
   if(project.cast.length>1) setText('meter',fmt(Math.hypot(pts[1][0]-pts[2][0],pts[1][1]-pts[2][1]))+' m apart  /  '+project.set.size.join(' × ')+' m')
   $('map').innerHTML=mapSVG(s,at-s.start)
+  if(!Previs.illustrated(s))$('frame').firstChild.innerHTML=lens(s,at-s.start)
 }
 function strip(){
   $('strip').replaceChildren()
@@ -225,6 +269,7 @@ $('image').onchange=async event=>{
   reader.readAsDataURL(f)
 }
 $('state').onchange=()=>{
+  stop()
   const s=project.shots[index]
   if($('state').value==='Approved'&&!Previs.illustrated(s)){
     $('state').value=s.state||'Open';alert('Attach the frame first.');return
@@ -232,6 +277,7 @@ $('state').onchange=()=>{
   s.state=$('state').value
   load(project,at,true)
 }
+$('state').onfocus=stop
 $('note').onfocus=stop
 $('note').oninput=()=>{project.shots[index].note=$('note').value;dirty=true}
 $('approve').onclick=()=>{project.approved++;dirty=true;stages()}
