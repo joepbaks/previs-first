@@ -1,0 +1,7 @@
+.DS_Store
+.private/
+projects/
+exports/
+node_modules/
+*.local.json
+.env*

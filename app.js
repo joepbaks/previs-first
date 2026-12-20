@@ -1,0 +1,345 @@
+'use strict'
+const $ = id=>document.getElementById(id)
+const el = (tag,cls='',text='')=>{
+  const node=document.createElement(tag)
+  node.className=cls
+  node.textContent=text
+  return node
+}
+const sheet='assets/last-light.png'
+const palette=['#ffc359','#75e2d6','#b6a4fa','#ff8469','#f3aacf','#a3db77','#59b4ee','#e5e5d8','#c68450','#d7d167','#b2c3d6','#ad8eb9']
+const esc = value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const copy=o=>JSON.parse(JSON.stringify(o))
+const fmt=n=>Number(n.toFixed(2))
+let project, shots, end, at=0, index=-1, request=0, dirty=false, target, draftImages
+const tc=f=>Previs.time(f,project.fps)
+const setText=(id,value)=>$(id).textContent=value
+const notice=msg=>setText('status',msg)
+const slug=()=>project.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60)||'project'
+function art(s) {
+  const card=el('div','art')
+  card.style.aspectRatio=project.format.replace(':',' / ')
+  if(!Previs.illustrated(s)){
+    card.classList.add('blank')
+    card.textContent='FRAME '+s.id
+    return card
+  }
+  const img=el('img')
+  img.alt=s.title
+  if(s.image) img.src=s.image
+  else {
+    // Draw a viewport into the original six-panel illustration.
+    const col=s.panel%3,row=Math.floor(s.panel/3)
+    const left=[2,296,590][col], width=[290,290,324][col]
+    img.src=sheet
+    img.className='sheet'
+    img.style.width=100*916/width+'%'
+    img.style.left=-100*left/width+'%'
+    img.style.top='50%'
+    img.style.transform='translateY(-'+(row?75:25)+'%)'
+  }
+  card.append(img)
+  return card
+}
+function mapSVG(s,local,all=false) {
+  const [w,h]=project.set.size
+  const scale=Math.min(460/w,222/h)
+  const X=x=>(490-scale*w)/2+x*scale, Y=y=>(252-scale*h)/2+y*scale
+  const [cam,...actors]=Previs.sample(s,local)
+  const [cx,cy,tx,ty,angle]=cam
+  const theta=Math.atan2(ty-cy,tx-cx)
+  const edge=t=>[X(cx)+Math.cos(t)*610,Y(cy)+Math.sin(t)*610]
+  const id=all?'world':'live'
+  let svg='<svg viewBox="0 0 490 252" role="img" aria-label="Camera cone and movement on a north-up set" xmlns="http://www.w3.org/2000/svg">'+
+    '<defs><pattern id="grid'+id+'" x="'+X(0)+'" y="'+Y(0)+'" width="'+Math.max(scale,10)+'" height="'+Math.max(scale,10)+'" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#21343e" fill="none" /></pattern>'+
+    '<clipPath id="clip'+id+'"><rect x="'+X(0)+'" y="'+Y(0)+'" width="'+w*scale+'" height="'+h*scale+'"/></clipPath></defs>'+
+    '<rect width="490" height="252" rx="6" fill="#0b151c"/><g clip-path="url(#clip'+id+')">'+
+    '<path d="M0 0H490V252H0Z" fill="url(#grid'+id+')"/>'
+  for(const [label,x,y,a,b] of project.set.anchors){
+    svg+='<rect x="'+X(x)+'" y="'+Y(y)+'" width="'+a*scale+'" height="'+b*scale+'" fill="#213743" stroke="#49606c"/>'+
+     '<text x="'+X(x+.15)+'" y="'+(Y(y)-5)+'" font-family="monospace" font-size="10" fill="#b4c8d4">'+esc(label)+'</text>'
+  }
+  const pos=p=>X(p[0])+','+Y(p[1])
+  if(!all) svg+='<polygon fill="#75e2d6" opacity=".13" points="'+pos(cam)+' '+edge(theta-angle*Math.PI/360)+' '+edge(theta+angle*Math.PI/360)+'"/>'+
+    '<path d="M'+pos(cam)+'L'+X(tx)+','+Y(ty)+'" stroke="#9af6ed" stroke-dasharray="4 4" opacity=".85"/>'
+  for(const shot of (all?shots:[s])){
+    for(let i=0;i<=actors.length;i++){
+      const color=i===0?'#f8f9f8':palette[i-1]
+      const points=shot.keys.map(k=>pos(k[i+1])).join(' ')
+      svg+='<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-dasharray="'+(i?'5 3':'2 4')+'" opacity=".72"/>'
+    }
+  }
+  svg+='</g><g transform="translate('+X(cx)+' '+Y(cy)+') rotate('+theta*180/Math.PI+')"><path d="M11 0L-7 -6L-4 0L-7 6Z" fill="#f3f8ff" stroke="#0b151c"/></g>'
+  actors.forEach((a,i)=>{
+    const coincides=actors.some((b,j)=>j<i&&Math.hypot(a[0]-b[0],a[1]-b[1])*scale<10)
+    svg+='<circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="'+(coincides?10:6.5)+'" fill="'+(coincides?'none':palette[i])+'" stroke="'+(coincides?palette[i]:'#071017')+'" stroke-width="2"><title>'+esc(project.cast[i].name)+'</title></circle>'
+  })
+  return svg+'<text x="461" y="22" font-size="10" fill="#aec2cc" font-family="monospace">N↑</text></svg>'
+}
+function stop(){
+  cancelAnimationFrame(request)
+  request=0
+  setText('play','▶ Play')
+}
+function play(){
+  if(request){stop();return}
+  if(at>=end-1) draw(0)
+  let last=performance.now(),cursor=at
+  function tick(now){
+    cursor+=(now-last)*project.fps*Number($('speed').value)/1000
+    last=now
+    if(Math.floor(cursor)!==at)draw(Math.floor(cursor))
+    if(cursor>=end)stop()
+    else request=requestAnimationFrame(tick)
+  }
+  setText('play','Ⅱ Pause')
+  request=requestAnimationFrame(tick)
+}
+function jump(f){stop();draw(f)}
+function draw(f,refresh=false){
+  at=Math.max(0,Math.min(f,end-1))
+  const i=shots.findIndex(s=>s.end>at)
+  const s=shots[i]
+  if(i!==index||refresh) {
+    index=i
+    $('frame').replaceChildren(art(s))
+    setText('counter',s.id+' / '+shots.length)
+    setText('beat',tc(s.start)+' – '+tc(s.end))
+    setText('risk',s.risk?'Pilot':'')
+    setText('shot',s.title)
+    for(const name of ['action','camera','check','exit','audio'])setText(name,s[name])
+    if(s.transition)setText('camera',s.transition+' · '+s.camera)
+    $('state').value=s.state||'Open'
+    $('note').value=s.note||''
+    for(const id of ['strip','segments'])[...$(id).children].forEach((b,j)=>b.classList.toggle('current',i===j))
+    const thumb=$('strip').children[i], strip=$('strip')
+    if(thumb.offsetLeft<strip.scrollLeft+strip.offsetLeft||thumb.offsetLeft+thumb.offsetWidth>strip.scrollLeft+strip.offsetLeft+strip.clientWidth)strip.scrollLeft=thumb.offsetLeft-strip.offsetLeft
+  }
+  $('seek').value=at
+  setText('tc',tc(at)+' / '+tc(end))
+  $('map').innerHTML=mapSVG(s,at-s.start)
+}
+function strip(){
+  $('strip').replaceChildren()
+  $('segments').replaceChildren()
+  shots.forEach((s,i)=>{
+    const b=el('button'),preview=el('div'),segment=el('button','',s.id)
+    preview.append(el('span','mono '+(s.state==='Approved'?'ok':s.state==='Retake'?'bad':''),s.id+' / '+fmt(s.frames/project.fps)+'s'),el('strong','',s.title))
+    b.append(art(s),preview)
+    b.title=s.state||'Open'
+    segment.style.flex=s.frames+' 1 0'
+    b.onclick=segment.onclick=()=>jump(s.start)
+    b.classList.toggle('current',i===index)
+    $('strip').append(b)
+    $('segments').append(segment)
+  })
+}
+function references(){
+  $('refs').replaceChildren()
+  for(const item of [project.set,...project.cast]){
+    const card=el('div','card')
+    const b=el('button','',item.image?'Replace reference':'+ Reference')
+    b.onclick=()=>pick(item)
+    card.append(el('h3','',item.name))
+    if(item.image){const im=el('img');im.src=item.image;im.alt=item.name;card.append(im)}
+    card.append(el('p','',item.design||item.description),b)
+    $('refs').append(card)
+  }
+}
+const labels={cap:'Credit cap',still:'Units / still',perSecond:'Units / video s',pilotSeconds:'Seconds / test',pilots:'Test clips',reserve:'Extra test slots'}
+function budget(){
+  const b=Previs.estimate(project)
+  setText('cost','Stills '+fmt(b.stills)+'  +  tests '+fmt(b.pilots)+'  +  full run '+fmt(b.main)+'  +  reserve '+fmt(b.reserve)+'  =  '+fmt(b.total)+' / '+project.budget.cap+' units'+(b.over?'  •  Over cap by '+fmt(b.total-project.budget.cap):''))
+  $('cost').classList.toggle('bad',b.over)
+}
+function numbers(){
+  $('inputs').replaceChildren()
+  for(const [key,name] of Object.entries(labels)){
+    const lab=el('label','',name), inp=el('input')
+    inp.type='number';inp.min=0;inp.max=1e8;inp.step=['pilots','reserve'].includes(key)?'1':'any'
+    inp.value=project.budget[key]
+    inp.onchange=()=>{
+      if(inp.value===''||!inp.checkValidity()){inp.value=project.budget[key];return}
+      project.budget[key]=Number(inp.value);dirty=true;budget()
+    }
+    lab.append(inp);$('inputs').append(lab)
+  }
+  budget()
+}
+function stages(){
+  const n=project.approved=Previs.ready(project)
+  const done=project.shots.filter(s=>s.state==='Approved'&&Previs.illustrated(s)).length
+  const msg=['Can a viewer tell who needs what, what blocks them and how it ends?','Check model sheets, prop scale, lighting, fixed landmarks and an empty plate for each angle.','Play at ½×. Check distance, screen direction, lens path and the precise handoff. Approval unlocks still prompts.','Attach a frame to each beat and mark the usable ones Approved. Check the full PDF. Approval unlocks risk-shot pilots.','Run a quoted pilot outside this tool. Approve only after checking the risky motion, faces, geometry and sound sync.','Motion prompts unlocked. Check live cost and usage rights before rendering.']
+  $('pipeline').replaceChildren(...Previs.stages.map((s,i)=>el('div',i<n?'done':i===n?'active':'',(i<n?'✓ ':'0'+(i+1)+'  ')+s)))
+  setText('instruction',msg[n])
+  setText('approve',n===5?'Complete':'Approve '+Previs.stages[n])
+  setText('count',done+' / '+shots.length+' frames approved')
+  $('approve').disabled=n===5||(n===3&&done<shots.length)
+  $('undo').disabled=n===0
+}
+function load(p,frame=0,changed=false){
+  const errors=Previs.check(p)
+  if(errors.length)throw Error(errors.join('\n'))
+  stop()
+  project=copy(p);dirty=changed
+  shots=Previs.timeline(project)
+  end=shots.at(-1).end
+  $('seek').max=end-1
+  document.title=project.title+' · Previs First'
+  setText('title',project.title)
+  setText('summary',shots.length+' SHOTS   /   '+fmt(end/project.fps)+' SEC   /   '+project.format+'   /   '+project.fps+' FPS')
+  setText('meter',project.set.size.join(' × ')+' m')
+  $('legend').replaceChildren()
+  for(const [i,c] of [...project.cast,{name:'Camera'}].entries()){
+    const mark=el('i'),lab=el('span','',c.name)
+    mark.style.background=i===project.cast.length?'white':palette[i]
+    lab.prepend(mark);$('legend').append(lab)
+  }
+  for(const name of ['brief','script','look','sound'])setText(name,project[name])
+  strip();draw(frame,true);references();numbers();stages();notice('Plan validated')
+}
+function pick(obj){stop();target=obj;$('image').click()}
+function download(name,body,type){
+  const url=URL.createObjectURL(new Blob([body],{type})),a=el('a')
+  a.href=url;a.download=name;a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function safeToReplace(){return !dirty||confirm('Replace unsaved changes? Cancel to save your JSON first.')}
+$('attach').onclick=()=>pick(project.shots[index])
+$('image').onchange=async event=>{
+  const f=event.target.files[0];event.target.value=''
+  if(!f)return
+  if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>12000000)return alert('Use a PNG, JPEG or WebP under 12 MB.')
+  const obj=target
+  const reader=new FileReader()
+  reader.onload=async()=>{
+    const im=new Image();im.src=reader.result
+    try{await im.decode()}catch{return alert('Cannot decode that image.')}
+    obj.image=reader.result
+    if(project.shots.includes(obj)){obj.state='Open';delete obj.panel;project.approved=Math.min(project.approved,3)}
+    else {project.approved=Math.min(project.approved,1);for(const s of project.shots)s.state='Open'}
+    load(project,at,true);notice('Image attached · save JSON')
+  }
+  reader.readAsDataURL(f)
+}
+$('state').onchange=()=>{
+  const s=project.shots[index]
+  if($('state').value==='Approved'&&!Previs.illustrated(s)){
+    $('state').value=s.state||'Open';alert('Attach the frame first.');return
+  }
+  s.state=$('state').value
+  load(project,at,true)
+}
+$('note').onfocus=stop
+$('note').oninput=()=>{project.shots[index].note=$('note').value;dirty=true}
+$('approve').onclick=()=>{project.approved++;dirty=true;stages()}
+$('undo').onclick=()=>{project.approved--;dirty=true;stages()}
+$('play').onclick=play
+$('prev').onclick=()=>jump(shots[Math.max(0,index-1)].start)
+$('next').onclick=()=>jump(shots[Math.min(shots.length-1,index+1)].start)
+$('seek').oninput=e=>jump(Number(e.target.value))
+$('demo').onclick=()=>{if(safeToReplace())load(seeds[0])}
+$('new').onclick=()=>{if(safeToReplace()){load(seeds[1]);$('edit').click()}}
+$('open').onclick=()=>{stop();$('file').click()}
+$('file').onchange=async e=>{
+  const file=e.target.files[0];e.target.value=''
+  if(!file||!safeToReplace())return
+  try{load(JSON.parse(await file.text()))}catch(error){alert(error.message)}
+}
+$('save').onclick=()=>{download(slug()+'.local.json',JSON.stringify(project,null,2),'application/json');dirty=false;notice('JSON download requested')}
+$('pack').onclick=()=>{download(slug()+'-prompts.txt',Previs.prompts(project),'text/plain');notice('Prompt pack · '+(Previs.stages[project.approved-1]||'Design only'))}
+$('edit').onclick=()=>{
+  stop()
+  const draft=copy(project)
+  draftImages=new Map()
+  for(const o of [draft.set,...draft.cast,...draft.shots]){
+    if(o.image) draftImages.set(o===draft.set?'SET':o.keys?'SHOT'+o.id:'CAST'+o.name,o.image)
+    delete o.image
+  }
+  delete draft.approved
+  $('json').value=JSON.stringify(draft,null,2);setText('errors','');$('editor').showModal()
+}
+$('cancel').onclick=()=>$('editor').close()
+$('apply').onclick=()=>{
+  try{
+    const p=JSON.parse($('json').value),errs=Previs.check(p)
+    if(errs.length)throw Error(errs.join('\n'))
+    for(const o of [p.set,...p.cast,...p.shots]){
+      const saved=draftImages.get(o===p.set?'SET':o.keys?'SHOT'+o.id:'CAST'+o.name)
+      if(saved)o.image=saved
+    }
+    p.approved=0;for(const s of p.shots)s.state='Open'
+    load(p,0,true);$('editor').close()
+  }catch(error){setText('errors',error.message)}
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||$('editor').open||/INPUT|BUTTON|TEXTAREA|SELECT/.test(e.target.tagName))return
+  if(e.key===' '){e.preventDefault();play()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(at+(e.key==='ArrowRight'?1:-1))}
+})
+function printBook(){
+  stop()
+  const book=$('book')
+  book.replaceChildren()
+  function page(title){
+    const pg=el('section','page'),head=el('div','row'),body=el('div'),foot=el('div','folio')
+    head.append(el('h2','',title),el('div','stamp','PREVIS FIRST  /  '+project.format+'  /  '+project.fps+' FPS'))
+    foot.append(el('div','mono',project.title+'   /   '+shots.length+' SHOTS   /   '+tc(end)),el('div','mono',String(book.children.length+1).padStart(2,'0')))
+    pg.append(head,body,foot);book.append(pg)
+    return body
+  }
+  function item(parent,label,value){parent.append(el('div','eyebrow',label),el('p','',value))}
+  const cover=page('01    /    Treatment')
+  cover.className='spread'
+  const intro=el('div'),hero=el('div','media tall')
+  hero.append(art(shots[0]));intro.append(el('h1','',project.title))
+  item(intro,'Premise',project.brief)
+  item(intro,'Screenplay',project.script)
+  item(intro,'Look',project.look)
+  item(intro,'Sound arc',project.sound)
+  const b=Previs.estimate(project)
+  item(intro,'Planning estimate',fmt(b.stills)+' stills budget + '+fmt(b.pilots)+' tests + '+fmt(b.main)+' full render + '+fmt(b.reserve)+' reserve = '+fmt(b.total)+' / '+project.budget.cap+' units.')
+  item(intro,'Review',Previs.stages.map((s,i)=>s+(i<project.approved?' ✓':' ○')).join('    /    '))
+  cover.append(intro,hero)
+  const refs=page('02    /    World & movement')
+  refs.className='spread'
+  const plan=el('div'),cast=el('div'),map=el('div','planprint')
+  map.innerHTML=mapSVG(shots[0],0,true)
+  plan.append(map)
+  item(plan,project.set.name+'  /  '+project.set.size.join(' × ')+' m',project.set.description)
+  item(plan,'Read the map','North is up. The white path follows the camera. Markers show the opening positions. Play the project to see timing and viewing angles.')
+  function ref(c,i){
+    const block=el('div','castcard'),name=el('h3','',c.name)
+    if(i>=0){const dot=el('i');dot.style.background=palette[i];name.prepend(dot,document.createTextNode('  '))}
+    block.append(name)
+    if(c.image){const img=el('img');img.src=c.image;block.append(img)}
+    if(c.design)block.append(el('p','',c.design))
+    return block
+  }
+  if(project.set.image)plan.append(ref(project.set,-1))
+  project.cast.forEach((c,i)=>cast.append(ref(c,i)))
+  refs.append(plan,cast)
+  for(let i=0;i<shots.length;i+=3){
+    const group=shots.slice(i,i+3)
+    const row=page('Storyboard    /    '+group[0].id+' – '+group.at(-1).id)
+    row.className='frames'
+    for(const s of group){
+      const pane=el('div','pane'),image=el('div','media')
+      image.append(art(s))
+      pane.append(image,el('div','stamp',s.id+'  /  '+tc(s.start)+' – '+tc(s.end)+'  /  '+(s.state||'Open')),el('h3','',s.title),el('p','',s.action))
+      for(const [label,value] of [['Camera',s.camera],['Sound',s.audio],['Check',s.check],['Exit',s.exit],['Transition',s.transition],['Note',project.shots[shots.indexOf(s)].note]]){
+        if(!value)continue
+        const field=el('p','',value);field.prepend(el('span','eyebrow',label+'   '));pane.append(field)
+      }
+      row.append(pane)
+    }
+  }
+}
+window.addEventListener('beforeprint',printBook)
+$('print').onclick=async()=>{
+  printBook()
+  await Promise.all([...$('book').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})))
+  window.print()
+}
+load(seeds[0])

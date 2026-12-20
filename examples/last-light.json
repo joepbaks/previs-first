@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "title": "Last Light",
+  "format": "9:16",
+  "fps": 24,
+  "brief": "A wave cuts off a lighthouse courier. She has one throw to get the light back on before the rocks disappear.",
+  "script": "EXT. BREAKWATER — NIGHT. Lightning reveals a dead beacon. Mara lifts the last cell. Pip opens its claw. They race the swell. As the water breaks across the path, Mara plants her foot and throws. Pip flies the last stretch alone. The lock turns. A sweep of gold finds Mara in the rain.",
+  "look": "Hand-inked adventure in cold petrol blues. One mustard coat, one cyan cell. Save warm gold for the final sweep. Rain slants down-left. Keep shadows crisp.",
+  "sound": "No dialogue. A single low pulse builds beneath the rain. Leave a breath at release. The first downbeat lands on the latch at frame 348. Let the same cue breathe through the end.",
+  "set": {
+    "name": "North breakwater",
+    "size": [30,16],
+    "description": "A straight wet stone pier runs east between two chain rails. A white tower with one red band stands at its far end. Keep the socket on the west face. The lamp stays dark through the handoff.",
+    "anchors": [["Pier",2,6,24,4],["Wash",17,6,2,4],["Tower",25,5,4,6]]
+  },
+  "cast": [
+    {"name":"Mara","design":"Adult courier, short dark hair, hood down, mustard storm coat over dark trousers. Cross-body satchel. Carries the single cyan cell until the throw."},
+    {"name":"Pip","design":"White spherical service drone, one round cyan lens and a single folding clamp underneath. Football-sized. Flies above the rail."},
+    {"name":"Cell","design":"One palm-length luminous cyan cylinder, dark caps and silver rims. Track owner and orientation from palm to socket."}
+  ],
+  "budget":{"cap":55,"still":1,"perSecond":2,"pilotSeconds":3,"pilots":2,"reserve":1},
+  "shots":[
+    {"id":"01","title":"Black water","frames":72,"panel":0,"action":"A flash reveals the dark tower. Mara walks away from us. The water is already level with the chains.","camera":"Wide, low behind Mara. Push east along the pier, keeping the tower ahead.","audio":"Thunder rolls into chain rattle.","check":"Count one red band. The beacon is dark. The cyan cell stays concealed.","exit":"Mara slows, shoulder lifting toward Pip.","risk":false,
+     "keys":[[0,[0,8,25,8,42],[4,8],[5,7],[4,8]],[72,[2,8.5,20,8,40],[6,8],[7,7],[6,8]]]},
+    {"id":"02","title":"One charge","frames":60,"panel":1,"action":"Mara raises the cell. Its light catches Pip’s lens. The clamp answers with a click.","camera":"Arc onto the south side. End tight on her right-facing profile and Pip.","audio":"A relay ticks twice. The pulse starts.","check":"Keep the cell in Mara’s hand and Pip to her right. The coast stays dark.","exit":"Her shoulder dips as she pushes off east.","risk":false,
+     "keys":[[0,[2,8.5,20,8,40],[6,8],[7,7],[6,8]],[30,[4,11,7,8,39],[6.5,8],[8,8],[6.7,8]],[60,[7,10,7.5,8,45],[7,8],[8.2,8],[7.4,8]]]},
+    {"id":"03","title":"Race the swell","frames":84,"panel":2,"action":"Pip accelerates first. Mara sprints past the posts. A sheet of water starts to close the path.","camera":"Pull out over the south rail. Track slightly behind Mara. Let posts cross frame.","audio":"Three boot slaps climb into the surge.","check":"The distance to the wash shrinks. Pip stays ahead. No side swap.","exit":"Her front boot plants short of the wash.","risk":false,
+     "keys":[[0,[7,10,7.5,8,45],[7,8],[8.2,8],[7.4,8]],[36,[7,13,12,8,52],[10,8],[12,8],[10.4,8]],[84,[11,13,16,8,54],[15,8],[18,8],[15.4,8]]]},
+    {"id":"04","title":"Across the break","frames":72,"panel":3,"action":"Mara throws over the white water. Pip catches the cell, closes the clamp and carries it east.","camera":"Dip to rail height. Follow the upward throw, then lead Pip toward the socket.","audio":"Pull the pulse down for the throw. A dry snap marks the catch.","check":"One cell. It leaves Mara before the catch. Show an open clamp, then a closed one.","exit":"Pip carries the cell toward the west face.","risk":true,
+     "keys":[[0,[11,13,16,8,54],[15,8],[18,8],[15.4,8]],[18,[13,12,16,8,55],[15.5,8],[18.5,8],[16,8]],[32,[15,12,18,8,53],[15.5,8],[19,8],[17.6,8]],[44,[17,12,19,8,48],[15.5,8],[19.5,8],[19.5,8]],[72,[20,12,22,8,40],[15.5,8],[22,8],[22,8]]]},
+    {"id":"05","title":"Lock home","frames":72,"panel":4,"action":"Pip rotates the cell level and pushes it into the circular socket. The latch turns. The clamp opens.","camera":"Ride in with Pip. Settle side-on to the socket for the final push.","audio":"Bare metal. Drop on the latch at local frame 60. A motor spins up.","check":"Pip stays left of the socket. The cell stays in the wall as the clamp retracts.","exit":"Pip recoils from the now live socket.","risk":true,
+     "keys":[[0,[20,12,22,8,40],[15.5,8],[22,8],[22,8]],[60,[23.6,10,24.5,8,33],[15.5,8],[24,8],[25,8]],[72,[23.4,10.4,24.5,8,35],[15.5,8],[23.6,8],[25,8]]]},
+    {"id":"06","title":"Last light","frames":72,"panel":5,"action":"The lantern fires. Pip backs away. A single beam crosses the spray and finds Mara on the jetty.","camera":"Pull back and rise into a wide composition. Hold the tower right and Mara left.","audio":"Let the chord open. Keep a tail of wind after the beam passes.","check":"Same tower, same band. Only the beam turns gold. Never put the cell back in her hand.","exit":"Hold on the lit coast through the final frame.","risk":false,
+     "keys":[[0,[23.4,10.4,24.5,8,35],[15.5,8],[23.6,8],[25,8]],[48,[14,15,20,8,68],[15.5,8],[20,8],[25,8]],[72,[13,15,20,8,70],[15.5,8],[20,8],[25,8]]]}
+  ]
+}

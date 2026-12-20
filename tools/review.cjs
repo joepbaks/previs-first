@@ -1,0 +1,58 @@
+// Optional browser QA and release assets. Needs playwright-core and Chrome.
+const {chromium}=require('playwright-core')
+const {pathToFileURL}=require('node:url')
+const path=require('node:path')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+;(async()=>{
+  const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',headless:true})
+  try {
+    for(const name of ['index.html','exports/previs-first.html']){
+      const p=await b.newPage({viewport:{width:1420,height:1000}})
+      p.setDefaultTimeout(6000)
+      const errors=[]
+      p.on('pageerror',e=>errors.push(e.message))
+      p.on('request',r=>{if(/^https?:/.test(r.url())) errors.push(r.url())})
+      p.on('console',e=>{if(e.type()==='error') errors.push(e.text())})
+      await p.goto(pathToFileURL(path.resolve(name)).href)
+      assert.equal(await p.locator('#strip button').count(),6)
+      await p.locator('#strip button').nth(2).click()
+      await p.evaluate(()=>{jump(190);printBook()})
+      await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
+      if(name==='index.html'){
+        await p.screenshot({path:'exports/studio.png',clip:{x:0,y:0,width:1420,height:915}})
+        await p.pdf({path:'exports/last-light.pdf',preferCSSPageSize:true,printBackground:true})
+      }
+      await p.click('#play')
+      await p.waitForFunction(()=>Number(document.getElementById('seek').value)>190)
+      await p.evaluate(()=>stop())
+      await p.click('#demo')
+      for(let i=0;i<3;i++) await p.click('#approve')
+      assert(await p.locator('#approve').isDisabled())
+      for(let i=0;i<6;i++){await p.locator('#strip button').nth(i).click();await p.selectOption('#state','Approved')}
+      await p.click('#approve')
+      assert.equal(await p.evaluate(()=>project.approved),4)
+      await p.click('#approve')
+      await p.fill('#note','Save this test note')
+      const [download]=await Promise.all([p.waitForEvent('download'),p.click('#save')])
+      const saved=await download.path()
+      assert.equal(JSON.parse(fs.readFileSync(saved)).shots[5].note,'Save this test note')
+      await p.click('#new')
+      await p.click('#apply')
+      assert.equal(await p.locator('#strip button').count(),2)
+      await p.setInputFiles('#image',[])
+      const file=p.waitForEvent('filechooser')
+      await p.click('#attach')
+      await (await file).setFiles('assets/last-light.png')
+      await p.waitForFunction(()=>document.querySelector('#frame img')?.naturalWidth>0)
+      p.on('dialog',d=>d.accept())
+      await p.setInputFiles('#file',{name:'restored.json',mimeType:'application/json',buffer:fs.readFileSync(saved)})
+      await p.waitForFunction(()=>document.querySelectorAll('#strip button').length===6)
+      await p.setViewportSize({width:390,height:844})
+      assert.equal(await p.evaluate(()=>document.body.scrollWidth),390)
+      assert.deepEqual(errors,[])
+      console.log('Passed',name)
+      await p.close()
+    }
+  } finally {await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

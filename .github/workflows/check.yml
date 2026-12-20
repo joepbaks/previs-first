@@ -1,0 +1,25 @@
+name: Preflight
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/*.test.cjs && node tools/build.mjs --check
+      - run: mkdir -p exports && node tools/build.mjs --portable
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - run: node tools/review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: previs-first
+          path: exports/
+          retention-days: 7
