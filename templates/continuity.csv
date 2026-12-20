@@ -1,0 +1,4 @@
+beat,local_frame,track,position_m,visible,owner,pose_or_state,locked_landmark,expected_evidence,review_status,fix
+04,18,Cell,"16,8",yes,in flight,released,west edge of wash,open fingers below cylinder,Open,
+04,44,Cell,"19.5,8",yes,Pip,clamp closed,east edge of wash,drone and cell share coordinates,Open,
+05,60,Cell,"25,8",yes,Tower,seated,west socket,one latch on the downbeat,Open,

@@ -1,0 +1,3 @@
+project,shot,version,stage,provider,model,mode,reference_versions,prompt_version,seed_if_supported,seconds,format,quote_units,actual_units,result,reason,next_change,selected_asset,reviewer
+EXAMPLE,04,v01,pilot,Provider A,Model A,image-to-video,cast02+set03+04b,p01,,3,9x16,6,6,retake,cell changes hands too early,hold open clamp through frame 43,,
+EXAMPLE,04,v02,pilot,Provider B,Model B,image-to-video,cast02+set03+04b,p01,,3,9x16,6,6,accept,one clean transfer,,04B-v02.mp4,editor
