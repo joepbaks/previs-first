@@ -1,0 +1,1642 @@
+{
+  "version": 1,
+  "title": "The last crossing",
+  "format": "9:16",
+  "fps": 24,
+  "brief": "One defender must seal a breach. A rescuer still has people on the other side. Each knows exactly what a delay will cost.",
+  "script": "EXT. RAIN COURT — NIGHT. The Warden starts sealing the west opening. The Relay steps out of a shadow and objects. A throw forces both into motion. A decoy absorbs the trap, a counter sends them apart and the next clash breaks the floor. They rise together. In a final airborne feint, an eye reflection reveals that the defender has already read the move. Black on contact.",
+  "look": "Graphic 2D action. Rain-blue stone, amber lamp. Crimson trail for the Warden, cyan for the Relay. One source of light per effect. Two linked rows of arches on every perimeter wall.",
+  "sound": "Sparse dialogue at the start and recovery. One continuous score. Place the main drop near the three returning blades at 16.12 s. Swap the repeated low hit at 44 s for stone. Black on steel near 59.59 s.",
+  "cast": [
+    {
+      "name": "Warden",
+      "design": "Defender. One forward triangular blade fixed to the right wrist over the empty glove. Left hand throws. Segmented cloak trails behind."
+    },
+    {
+      "name": "Relay",
+      "design": "Rescuer. Long open coat. One red single-ended dagger in the right hand, one blue in the left. Cool glow along the eyes."
+    }
+  ],
+  "budget": {
+    "cap": 200,
+    "still": 1,
+    "perSecond": 2,
+    "pilots": 2,
+    "pilotSeconds": 4,
+    "reserve": 2
+  },
+  "shots": [
+    {
+      "id": "01",
+      "title": "The breach",
+      "frames": 49,
+      "action": "Press the wrist edge to the west threshold. A shadow stretches upstream.",
+      "camera": "Push over the shoulder toward the seam.",
+      "audio": "Rain draws inward.",
+      "check": "Full-height opening, unlit centre. No bubble.",
+      "exit": "Shadow at the heel.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            7,
+            10,
+            1,
+            6,
+            54
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        [
+          49,
+          [
+            4.0,
+            9.0,
+            1.0,
+            6.0,
+            42.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.0,
+            6.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Behind you",
+      "frames": 58,
+      "action": "The rescuer rises three metres behind the defender, arms folded.",
+      "camera": "Arc south to reveal the eyes and continuous north wall.",
+      "audio": "A quiet warning about the trapped team.",
+      "check": "Feet stay clear of the pier.",
+      "exit": "Head turns toward the voice.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            4.0,
+            9.0,
+            1.0,
+            6.0,
+            42.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.0,
+            6.0
+          ]
+        ],
+        [
+          58,
+          [
+            3.0,
+            10.0,
+            6.0,
+            6.0,
+            38.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.0,
+            6.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "title": "The cost",
+      "frames": 49,
+      "action": "The defender looks back and peels the blade free.",
+      "camera": "Stay at the threshold. Follow the left hand.",
+      "audio": "A short answer about the city.",
+      "check": "Same breach colour, scale and distance.",
+      "exit": "Hip rotation starts the throw.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            3.0,
+            10.0,
+            6.0,
+            6.0,
+            38.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.0,
+            6.0
+          ]
+        ],
+        [
+          49,
+          [
+            4.0,
+            10.0,
+            3.0,
+            6.0,
+            38.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.5,
+            6.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Fan out",
+      "frames": 39,
+      "action": "Three blades spread, pass the ducking target and return to the same thrower.",
+      "camera": "Widen enough to keep the origin visible.",
+      "audio": "Three passes each way.",
+      "check": "Count three returning, zero side swaps.",
+      "exit": "Relay rolls forward.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            4.0,
+            10.0,
+            3.0,
+            6.0,
+            38.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.5,
+            6.0
+          ]
+        ],
+        [
+          39,
+          [
+            4.0,
+            13.0,
+            5.0,
+            6.0,
+            62.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.0,
+            7.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Reinforcements",
+      "frames": 29,
+      "action": "Three allies rise. One runs, one flanks, one stays on the seam.",
+      "camera": "Skim the wet floor toward the waiting ally.",
+      "audio": "Stone rumble.",
+      "check": "No enemy silhouettes behind the rescuer.",
+      "exit": "First ally draws the swing.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            4.0,
+            13.0,
+            5.0,
+            6.0,
+            62.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.0,
+            7.0
+          ]
+        ],
+        [
+          29,
+          [
+            4.0,
+            13.0,
+            6.0,
+            7.0,
+            61.0
+          ],
+          [
+            4.0,
+            7.0
+          ],
+          [
+            5.7,
+            7.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Smoke",
+      "frames": 19,
+      "action": "A position exchange puts a decoy under the wrist strike.",
+      "camera": "Follow the original swing through the smoke.",
+      "audio": "A short air tear.",
+      "check": "Show the seam before the swap. Keep the blade mounted.",
+      "exit": "The real target emerges by the ledge.",
+      "risk": true,
+      "keys": [
+        [
+          0,
+          [
+            4.0,
+            13.0,
+            6.0,
+            7.0,
+            61.0
+          ],
+          [
+            4.0,
+            7.0
+          ],
+          [
+            5.7,
+            7.0
+          ]
+        ],
+        [
+          19,
+          [
+            5.0,
+            14.0,
+            7.0,
+            8.0,
+            52.0
+          ],
+          [
+            5.0,
+            8.0
+          ],
+          [
+            8.5,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Over the ledge",
+      "frames": 30,
+      "action": "The Warden vaults the loose ledge and evades the flank.",
+      "camera": "Rise with the vault. Keep the bell in its bay.",
+      "audio": "Cloth snap.",
+      "check": "Ledge stays separate from the arcade.",
+      "exit": "Legs tuck for landing.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            5.0,
+            14.0,
+            7.0,
+            8.0,
+            52.0
+          ],
+          [
+            5.0,
+            8.0
+          ],
+          [
+            8.5,
+            9.0
+          ]
+        ],
+        [
+          30,
+          [
+            7.0,
+            15.0,
+            9.0,
+            9.0,
+            52.0
+          ],
+          [
+            7.0,
+            10.0
+          ],
+          [
+            10.0,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Landing spring",
+      "frames": 48,
+      "action": "Palm hits stone. Turn the landing straight into a low thrust.",
+      "camera": "Drop with the palm then lift toward the guard.",
+      "audio": "Water slap to short scrape.",
+      "check": "Touch the floor with the free hand only.",
+      "exit": "Red edge braces.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            7.0,
+            15.0,
+            9.0,
+            9.0,
+            52.0
+          ],
+          [
+            7.0,
+            10.0
+          ],
+          [
+            10.0,
+            9.0
+          ]
+        ],
+        [
+          48,
+          [
+            8.0,
+            14.0,
+            10.0,
+            9.0,
+            44.0
+          ],
+          [
+            9.0,
+            10.0
+          ],
+          [
+            11.0,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Deflect",
+      "frames": 49,
+      "action": "The red dagger slides off the outside of the arm plate.",
+      "camera": "Push close from the south. Include both wrists.",
+      "audio": "Short metallic chirp.",
+      "check": "The silver blade begins at the wrist, fingers below.",
+      "exit": "Throwing hand opens.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            8.0,
+            14.0,
+            10.0,
+            9.0,
+            44.0
+          ],
+          [
+            9.0,
+            10.0
+          ],
+          [
+            11.0,
+            9.0
+          ]
+        ],
+        [
+          49,
+          [
+            9.0,
+            12.0,
+            10.0,
+            9.0,
+            44.0
+          ],
+          [
+            8.0,
+            9.0
+          ],
+          [
+            12.0,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "10",
+      "title": "The return",
+      "frames": 78,
+      "action": "Three projectiles pass the coat. Their reversal pulls the eye back to the defender.",
+      "camera": "Let fixed floor seams reveal the paths. Keep the origin left.",
+      "audio": "Main drop at the reversal near 16.12 s.",
+      "check": "Every path returns to the same hand.",
+      "exit": "Warden ducks into the approach.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            9.0,
+            12.0,
+            10.0,
+            9.0,
+            44.0
+          ],
+          [
+            8.0,
+            9.0
+          ],
+          [
+            12.0,
+            9.0
+          ]
+        ],
+        [
+          78,
+          [
+            10.0,
+            16.0,
+            10.0,
+            10.0,
+            68.0
+          ],
+          [
+            9.0,
+            10.0
+          ],
+          [
+            11.0,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Empty centre",
+      "frames": 58,
+      "action": "Twelve large three-point blades burst outward from the Warden and hold one horizontal plane. The Warden vanishes.",
+      "camera": "Rise just enough to read the ellipse and depth.",
+      "audio": "A radial rush narrows to rain.",
+      "check": "Effect centre stays at the cast point. No running silhouette.",
+      "exit": "A single disturbance reaches the flank.",
+      "risk": true,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            16.0,
+            10.0,
+            10.0,
+            68.0
+          ],
+          [
+            9.0,
+            10.0
+          ],
+          [
+            11.0,
+            10.0
+          ]
+        ],
+        [
+          58,
+          [
+            12.0,
+            15.0,
+            10.0,
+            9.0,
+            70.0
+          ],
+          [
+            10.0,
+            8.0
+          ],
+          [
+            11.5,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "12",
+      "title": "The footprint",
+      "frames": 29,
+      "action": "A boot lands at the end of the invisible path. The attack reveals its owner.",
+      "camera": "Track the one splash up into the strike.",
+      "audio": "One splash only.",
+      "check": "Match boot position and reappearance.",
+      "exit": "Arm extends into the target.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            12.0,
+            15.0,
+            10.0,
+            9.0,
+            70.0
+          ],
+          [
+            10.0,
+            8.0
+          ],
+          [
+            11.5,
+            9.0
+          ]
+        ],
+        [
+          29,
+          [
+            13.0,
+            13.0,
+            11.0,
+            9.0,
+            37.0
+          ],
+          [
+            10.5,
+            8.7
+          ],
+          [
+            11.5,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Exchange",
+      "frames": 59,
+      "action": "A decoy replaces the rescuer before the edge reaches the coat.",
+      "camera": "Ride the motion. Retain the old target point.",
+      "audio": "Sudden low vacuum.",
+      "check": "The switched ally occupies the former mark.",
+      "exit": "The blade meets smoke.",
+      "risk": true,
+      "keys": [
+        [
+          0,
+          [
+            13.0,
+            13.0,
+            11.0,
+            9.0,
+            37.0
+          ],
+          [
+            10.5,
+            8.7
+          ],
+          [
+            11.5,
+            9.0
+          ]
+        ],
+        [
+          59,
+          [
+            13.0,
+            13.0,
+            11.5,
+            9.0,
+            38.0
+          ],
+          [
+            11.0,
+            9.0
+          ],
+          [
+            9.2,
+            8.7
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "title": "All at once",
+      "frames": 19,
+      "action": "All twelve blades converge through the decoy from every side.",
+      "camera": "Lift and arc enough to read the centre.",
+      "audio": "One collapsing pressure hit.",
+      "check": "No floor impacts or unexplained parries.",
+      "exit": "Reveal the cleared space.",
+      "risk": true,
+      "keys": [
+        [
+          0,
+          [
+            13.0,
+            13.0,
+            11.5,
+            9.0,
+            38.0
+          ],
+          [
+            11.0,
+            9.0
+          ],
+          [
+            9.2,
+            8.7
+          ]
+        ],
+        [
+          19,
+          [
+            14.0,
+            12.0,
+            11.5,
+            9.0,
+            54.0
+          ],
+          [
+            11.5,
+            9.0
+          ],
+          [
+            9.0,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Blind side",
+      "frames": 29,
+      "action": "The rescuer strikes from behind. A reflection warns the Warden.",
+      "camera": "Cross around the pair visibly and end north of them.",
+      "audio": "Cloth accelerates.",
+      "check": "The moving camera explains the side change.",
+      "exit": "Right forearm turns to meet red.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            14.0,
+            12.0,
+            11.5,
+            9.0,
+            54.0
+          ],
+          [
+            11.5,
+            9.0
+          ],
+          [
+            9.0,
+            9.0
+          ]
+        ],
+        [
+          15,
+          [
+            15,
+            9,
+            10,
+            9,
+            55
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            9.4,
+            9
+          ]
+        ],
+        [
+          29,
+          [
+            10.0,
+            5.0,
+            10.0,
+            9.0,
+            47.0
+          ],
+          [
+            11.0,
+            9.0
+          ],
+          [
+            9.6,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Opposing edges",
+      "frames": 88,
+      "action": "The wrist plate meets the red dagger, then knocks the blue one free.",
+      "camera": "Hold both forearms through contact, approaching from opposite sides.",
+      "audio": "A dry rasp into a sharper ping.",
+      "check": "Two hands each. No new handle, no second red tip.",
+      "exit": "Blue continues away.",
+      "risk": true,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            5.0,
+            10.0,
+            9.0,
+            47.0
+          ],
+          [
+            11.0,
+            9.0
+          ],
+          [
+            9.6,
+            9.0
+          ]
+        ],
+        [
+          88,
+          [
+            10.5,
+            6.0,
+            10.5,
+            9.0,
+            34.0
+          ],
+          [
+            11.5,
+            9.0
+          ],
+          [
+            9.5,
+            9.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Recall",
+      "frames": 87,
+      "action": "The loose dagger reverses toward the open left hand. The defender twists clear.",
+      "camera": "Ease wide enough to track the entire return.",
+      "audio": "A reverse hiss into leather.",
+      "check": "Blue returns to its original owner.",
+      "exit": "The twist loads the heel.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.5,
+            6.0,
+            10.5,
+            9.0,
+            34.0
+          ],
+          [
+            11.5,
+            9.0
+          ],
+          [
+            9.5,
+            9.0
+          ]
+        ],
+        [
+          87,
+          [
+            10.0,
+            4.0,
+            10.0,
+            10.0,
+            52.0
+          ],
+          [
+            11.4,
+            10.0
+          ],
+          [
+            9.4,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Release",
+      "frames": 59,
+      "action": "A kick meets crossed arms. Both slide away and brace against the outer stones.",
+      "camera": "Arc back to the south while following the recoil.",
+      "audio": "Boot impact and two long scrapes.",
+      "check": "Move through the axis on screen. Show the runway.",
+      "exit": "Weight shifts inward.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            4.0,
+            10.0,
+            10.0,
+            52.0
+          ],
+          [
+            11.4,
+            10.0
+          ],
+          [
+            9.4,
+            10.0
+          ]
+        ],
+        [
+          38,
+          [
+            18,
+            9,
+            10,
+            10,
+            85
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            12,
+            10
+          ]
+        ],
+        [
+          59,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            84.0
+          ],
+          [
+            2.0,
+            10.0
+          ],
+          [
+            18.0,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Close the gap",
+      "frames": 97,
+      "action": "Both accelerate. Their trails stay attached to the original feet.",
+      "camera": "Lock the side angle. Close 12 to 8 to 4 metres at 38, 39 and 40 seconds.",
+      "audio": "Rising pulse, distinct steps.",
+      "check": "Count crossed tiles. Avoid a treadmill run.",
+      "exit": "One final stride remains.",
+      "risk": true,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            84.0
+          ],
+          [
+            2.0,
+            10.0
+          ],
+          [
+            18.0,
+            10.0
+          ]
+        ],
+        [
+          36,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            84.0
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            16,
+            10
+          ]
+        ],
+        [
+          60,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            84.0
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            14,
+            10
+          ]
+        ],
+        [
+          84,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            84.0
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            12,
+            10
+          ]
+        ],
+        [
+          97,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            84.0
+          ],
+          [
+            9.0,
+            10.0
+          ],
+          [
+            11.0,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Last stride",
+      "frames": 19,
+      "action": "Close the final gap and lift the guard into the edge.",
+      "camera": "Push on the centre seam. Keep the twin openings below the bell.",
+      "audio": "Air compresses.",
+      "check": "Bodies remain on opposite sides.",
+      "exit": "Weapons almost touch.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            84.0
+          ],
+          [
+            9.0,
+            10.0
+          ],
+          [
+            11.0,
+            10.0
+          ]
+        ],
+        [
+          19,
+          [
+            10.0,
+            14.0,
+            10.0,
+            10.0,
+            44.0
+          ],
+          [
+            9.4,
+            10.0
+          ],
+          [
+            10.6,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Pressure",
+      "frames": 88,
+      "action": "Crimson and blue collide. Stone cracks along the force line.",
+      "camera": "Withdraw to show the expanding fronts.",
+      "audio": "Initial hit, then cracking stone at 44 s.",
+      "check": "No pointed roof appears. Save the low tail for release.",
+      "exit": "A bright core buckles.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            14.0,
+            10.0,
+            10.0,
+            44.0
+          ],
+          [
+            9.4,
+            10.0
+          ],
+          [
+            10.6,
+            10.0
+          ]
+        ],
+        [
+          88,
+          [
+            10.0,
+            18.0,
+            10.0,
+            10.0,
+            72.0
+          ],
+          [
+            9.5,
+            10.0
+          ],
+          [
+            10.5,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Recoil",
+      "frames": 39,
+      "action": "The pressure wave throws both leads away from the centre.",
+      "camera": "Widen with the shock front, keeping the court edges visible.",
+      "audio": "Low tail and spray.",
+      "check": "Trails stretch from the same origin.",
+      "exit": "Both are airborne.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            18.0,
+            10.0,
+            10.0,
+            72.0
+          ],
+          [
+            9.5,
+            10.0
+          ],
+          [
+            10.5,
+            10.0
+          ]
+        ],
+        [
+          39,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            90.0
+          ],
+          [
+            5.0,
+            10.0
+          ],
+          [
+            15.0,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Piers",
+      "frames": 68,
+      "action": "Each hits a different side pier. Stone chips fall below both arches.",
+      "camera": "Keep the wide geography through both hits.",
+      "audio": "Stagger stone impacts slightly.",
+      "check": "Piers take damage. No new solid wall.",
+      "exit": "Bodies slide down.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            90.0
+          ],
+          [
+            5.0,
+            10.0
+          ],
+          [
+            15.0,
+            10.0
+          ]
+        ],
+        [
+          68,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.0,
+            10.0
+          ],
+          [
+            19.0,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Fracture",
+      "frames": 34,
+      "action": "A crack between the two rubble piles becomes a diagonal split.",
+      "camera": "Push the two profiles inward from their real positions.",
+      "audio": "Rubble settles.",
+      "check": "The damaged piers persist.",
+      "exit": "Both heads lowered.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            20.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.0,
+            10.0
+          ],
+          [
+            19.0,
+            10.0
+          ]
+        ],
+        [
+          34,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.5,
+            10.0
+          ],
+          [
+            18.5,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Breath",
+      "frames": 57,
+      "action": "The defender lifts a bruised chin and speaks two words.",
+      "camera": "Paired side profiles, defender left. Floor plan retains the wide master.",
+      "audio": "Align the first consonant with the first mouth movement.",
+      "check": "No front-facing reset.",
+      "exit": "Eyes start to rise.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.5,
+            10.0
+          ],
+          [
+            18.5,
+            10.0
+          ]
+        ],
+        [
+          57,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.5,
+            10.0
+          ],
+          [
+            18.5,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Answer",
+      "frames": 55,
+      "action": "Both heads rise together. The rescuer answers as a cyan flare crosses one eye.",
+      "camera": "Stay close. Keep the wet cheek visible through the glow.",
+      "audio": "Short reply over rain.",
+      "check": "No extra dialogue. Synchronize the two looks.",
+      "exit": "Both lean into the start.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.5,
+            10.0
+          ],
+          [
+            18.5,
+            10.0
+          ]
+        ],
+        [
+          55,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.5,
+            10.0
+          ],
+          [
+            18.5,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Again",
+      "frames": 29,
+      "action": "The split folds back into the cracked floor. Both accelerate from their own craters.",
+      "camera": "Return to the same side view, then rise with the feet.",
+      "audio": "Twin launches.",
+      "check": "Hold a broad square court and visible run-up.",
+      "exit": "Both feet lift.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            96.0
+          ],
+          [
+            1.5,
+            10.0
+          ],
+          [
+            18.5,
+            10.0
+          ]
+        ],
+        [
+          29,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            88.0
+          ],
+          [
+            5.0,
+            10.0
+          ],
+          [
+            15.0,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "28",
+      "title": "Above the arches",
+      "frames": 39,
+      "action": "Both leap. A shoulder feint invites the red dagger up.",
+      "camera": "Travel under the arc. The bell drops in frame.",
+      "audio": "Wind narrows to centre.",
+      "check": "Air below all four feet.",
+      "exit": "One edge commits.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            19.0,
+            10.0,
+            10.0,
+            88.0
+          ],
+          [
+            5.0,
+            10.0
+          ],
+          [
+            15.0,
+            10.0
+          ]
+        ],
+        [
+          39,
+          [
+            10.0,
+            15.0,
+            10.0,
+            10.0,
+            58.0
+          ],
+          [
+            8.5,
+            10.0
+          ],
+          [
+            11.5,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "29",
+      "title": "Miss",
+      "frames": 20,
+      "action": "The Warden vanishes. Red sweeps through the wake. Blue turns behind the shoulder.",
+      "camera": "Follow the red tip into the rescuer’s gaze.",
+      "audio": "One thin rush of air.",
+      "check": "Track the invisible flight path to its end.",
+      "exit": "Blue is already guarding the back.",
+      "risk": false,
+      "keys": [
+        [
+          0,
+          [
+            10.0,
+            15.0,
+            10.0,
+            10.0,
+            58.0
+          ],
+          [
+            8.5,
+            10.0
+          ],
+          [
+            11.5,
+            10.0
+          ]
+        ],
+        [
+          20,
+          [
+            9.0,
+            13.0,
+            10.0,
+            10.0,
+            39.0
+          ],
+          [
+            10.8,
+            9.0
+          ],
+          [
+            10.0,
+            10.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Read ahead",
+      "frames": 19,
+      "action": "A hood flickers in the reflected eye. A spark breaks at the guard. End without a winner.",
+      "camera": "Accelerate into the reflection and finish on black.",
+      "audio": "Steel near 59.59 s. Let the tail decay.",
+      "check": "Stay airborne through contact. No extra chime.",
+      "exit": "Black.",
+      "risk": true,
+      "keys": [
+        [
+          0,
+          [
+            9.0,
+            13.0,
+            10.0,
+            10.0,
+            39.0
+          ],
+          [
+            10.8,
+            9.0
+          ],
+          [
+            10.0,
+            10.0
+          ]
+        ],
+        [
+          19,
+          [
+            9.0,
+            11.0,
+            9.8,
+            10.0,
+            27.0
+          ],
+          [
+            10.7,
+            9.5
+          ],
+          [
+            9.8,
+            10.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "set": {
+    "name": "Rain court",
+    "size": [
+      20,
+      20
+    ],
+    "description": "North bell centred over two openings, flat lintel. West breach. Continuous double arcade, joined corners. Heavy stone piers at west and east. The court is square. Crash into the piers. Keep the measured floor grid visible.",
+    "anchors": [
+      [
+        "Bell",
+        8,
+        1,
+        4,
+        1
+      ],
+      [
+        "Breach",
+        0,
+        5,
+        1,
+        3
+      ],
+      [
+        "West",
+        0,
+        9,
+        1,
+        2
+      ],
+      [
+        "East",
+        19,
+        9,
+        1,
+        2
+      ],
+      [
+        "Lamp",
+        3,
+        2,
+        1,
+        1
+      ],
+      [
+        "Ledge",
+        6,
+        11,
+        3,
+        1
+      ]
+    ]
+  }
+}

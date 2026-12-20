@@ -35,8 +35,8 @@ function art(s) {
     img.className='sheet'
     img.style.width=100*916/width+'%'
     img.style.left=-100*left/width+'%'
-    img.style.top='50%'
-    img.style.transform='translateY(-'+(row?75:25)+'%)'
+    img.style.top=s.panel===3?'0%':'50%'
+    img.style.transform='translateY(-'+(s.panel===3?50.2:row?75:25)+'%)'
   }
   card.append(img)
   return card
@@ -113,10 +113,12 @@ function draw(f,refresh=false){
     $('note').value=s.note||''
     for(const id of ['strip','segments'])[...$(id).children].forEach((b,j)=>b.classList.toggle('current',i===j))
     const thumb=$('strip').children[i], strip=$('strip')
-    if(thumb.offsetLeft<strip.scrollLeft+strip.offsetLeft||thumb.offsetLeft+thumb.offsetWidth>strip.scrollLeft+strip.offsetLeft+strip.clientWidth)strip.scrollLeft=thumb.offsetLeft-strip.offsetLeft
+    if(thumb.offsetLeft<strip.scrollLeft||thumb.offsetLeft+thumb.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=thumb.offsetLeft
   }
   $('seek').value=at
   setText('tc',tc(at)+' / '+tc(end))
+  const pts=Previs.sample(s,at-s.start)
+  if(project.cast.length>1) setText('meter',fmt(Math.hypot(pts[1][0]-pts[2][0],pts[1][1]-pts[2][1]))+' m apart  /  '+project.set.size.join(' × ')+' m')
   $('map').innerHTML=mapSVG(s,at-s.start)
 }
 function strip(){
@@ -239,7 +241,8 @@ $('prev').onclick=()=>jump(shots[Math.max(0,index-1)].start)
 $('next').onclick=()=>jump(shots[Math.min(shots.length-1,index+1)].start)
 $('seek').oninput=e=>jump(Number(e.target.value))
 $('demo').onclick=()=>{if(safeToReplace())load(seeds[0])}
-$('new').onclick=()=>{if(safeToReplace()){load(seeds[1]);$('edit').click()}}
+$('crossing').onclick=()=>{if(safeToReplace())load(seeds[2])}
+$('new').onclick=()=>{if(safeToReplace()){load(seeds[1]);$('storyEdit').click()}}
 $('open').onclick=()=>{stop();$('file').click()}
 $('file').onchange=async e=>{
   const file=e.target.files[0];e.target.value=''
@@ -319,6 +322,11 @@ function printBook(){
   }
   if(project.set.image)plan.append(ref(project.set,-1))
   project.cast.forEach((c,i)=>cast.append(ref(c,i)))
+  if(project.title===seeds[0].title&&shots.every(s=>Number.isInteger(s.panel))&&shots.length===6){
+    const gestures=el('div','gestures')
+    for(const j of [1,3,4]){const still=el('div','media');still.append(art(shots[j]));gestures.append(still)}
+    cast.append(el('div','eyebrow','Object continuity  /  hold → release → latch'),gestures)
+  }
   refs.append(plan,cast)
   for(let i=0;i<shots.length;i+=3){
     const group=shots.slice(i,i+3)
@@ -342,4 +350,91 @@ $('print').onclick=async()=>{
   await Promise.all([...$('book').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})))
   window.print()
 }
-load(seeds[0])
+load(location.hash==='#crossing'?seeds[2]:seeds[0])
+
+// A small form covers everyday edits. The JSON editor also exposes the whole set and custom keys.
+function modify(mode){
+  stop()
+  const p=copy(project),form=$('fields'),commit=[]
+  const writing=mode==='story',extra=mode==='add'
+  let i=extra?p.shots.length:index
+  form.replaceChildren()
+  setText('formErrors','')
+  setText('formTitle',writing?'Story & cast':extra?'Append a shot':'Shot '+p.shots[i].id)
+  setText('formHelp',writing?'Start with the story. Add more cast members or change set geometry in Edit JSON. Applying reopens all reviews.':'Enter positions in metres. Boundaries are linked to the adjacent shots unless separated by an explicit cut. Changing timing rescales intermediate keys. Review affected frames again.')
+  function field(obj,key,label,kind='text',where=form){
+    const line=el('label','',label)
+    const input=el(kind==='long'?'textarea':kind==='format'?'select':'input')
+    if(kind==='format')for(const value of ['9:16','16:9','1:1','4:5','4:3','2.39:1'])input.add(new Option(value,value))
+    if(input.tagName==='INPUT')input.type=['checkbox','number'].includes(kind)?kind:'text'
+    if(kind==='checkbox')input.checked=obj[key]
+    else input.value=kind==='coords'?obj[key].join(', '):obj[key]
+    line.append(input);where.append(line)
+    commit.push(()=>{
+      if(kind==='coords'){
+        const list=input.value.split(',').map(x=>x.trim()===''?NaN:Number(x))
+        if(!list.every(Number.isFinite))throw Error(label+' requires comma-separated numbers.')
+        obj[key]=list
+      }else obj[key]=kind==='checkbox'?input.checked:kind==='number'?Number(input.value):input.value.trim()
+    })
+  }
+  if(writing){
+    field(p,'title','Working title');field(p,'format','Aspect ratio','format');field(p,'fps','Frames per second','number')
+    for(const [key,label] of [['brief','Premise'],['script','Screenplay'],['look','Visual rules'],['sound','Sound arc']])field(p,key,label,'long')
+    field(p.set,'name','Set name');field(p.set,'description','Set rules','long')
+    for(const [j,c] of p.cast.entries()){field(c,'name','Track '+(j+1));field(c,'design','Design and physical constraints','long')}
+  }else{
+    if(extra){
+      let id=i+1
+      while(p.shots.some(s=>s.id===String(id).padStart(2,'0')))id++
+      const first=copy(p.shots.at(-1).keys.at(-1));first[0]=0
+      const last=copy(first);last[0]=p.fps*3
+      p.shots.push({id:String(id).padStart(2,'0'),frames:last[0],keys:[first,last],title:'Next beat',action:'Continue the movement.',camera:'Hold the previous angle.',audio:'Carry the ambience.',check:'Keep the landmarks fixed.',exit:'Hold the final pose.',risk:false})
+    }
+    const s=p.shots[i]
+    field(s,'title','Shot title');field(s,'frames','Duration in frames','number')
+    for(const [k,l] of [['action','Action'],['camera','Camera'],['audio','Sound'],['check','What must be visible?'],['exit','Exit pose and momentum']])field(s,k,l,'long')
+    field(s,'risk','Test as a pilot','checkbox')
+    for(const [j,k] of s.keys.entries()){
+      const group=el('fieldset')
+      group.append(el('legend','',j===0?'Start':j===s.keys.length-1?'End':'Key at frame '+k[0]))
+      field(k,1,'Camera x, y, aim x, aim y, horizontal degrees','coords',group)
+      p.cast.forEach((c,h)=>field(k,h+2,c.name+'  /  x, y','coords',group))
+      form.append(group)
+    }
+  }
+  $('submitEdit').onclick=()=>{
+    try{
+      commit.forEach(f=>f())
+      if(writing){
+        p.approved=0
+        p.shots.forEach(s=>s.state='Open')
+      }else{
+        const s=p.shots[i],before=p.shots[i-1],after=p.shots[i+1]
+        const frames=s.keys.at(-1)[0]
+        if(Number.isInteger(s.frames)&&s.frames>0&&frames!==s.frames){
+          const scaled=s.keys.map(k=>Math.round(k[0]*s.frames/frames))
+          if(new Set(scaled).size!==scaled.length)throw Error('Increase the duration to keep distinct keys.')
+          s.keys.forEach((k,j)=>k[0]=scaled[j])
+        }
+        const link=(adjacent,key,source)=>{
+          if(JSON.stringify(key.slice(1))===JSON.stringify(source.slice(1)))return
+          key.splice(1,key.length-1,...copy(source.slice(1)));adjacent.state='Open'
+        }
+        if(before&&!s.transition)link(before,before.keys.at(-1),s.keys[0])
+        if(after&&!after.transition)link(after,after.keys[0],s.keys.at(-1))
+        p.approved=Math.min(2,p.approved)
+        s.state='Open'
+      }
+      load(p,writing?0:Previs.timeline(p)[i].start,true)
+      $('forms').close()
+    }catch(e){setText('formErrors',e.message);$('formErrors').scrollIntoView({block:'nearest'})}
+  }
+  $('forms').showModal()
+  $('forms').scrollTop=0
+}
+$('fields').onsubmit=e=>e.preventDefault()
+$('storyEdit').onclick=()=>modify('story')
+$('editBeat').onclick=()=>modify('shot')
+$('addBeat').onclick=()=>modify('add')
+$('back').onclick=()=>$('forms').close()

@@ -58,3 +58,14 @@ test('the credit plan counts pilots and reserve separately',()=>{
   p.budget.cap=60
   assert(!E.estimate(p).over)
 })
+test('the action plan covers a full minute with a measurable closing run',()=>{
+  const p=require('../examples/crossing.json')
+  assert.deepEqual(E.check(p),[])
+  const shots=E.timeline(p)
+  assert.equal(shots.at(-1).end,1440)
+  for(const [second,distance] of [[38,12],[39,8],[40,4]]){
+    const f=second*p.fps,s=shots.find(shot=>shot.end>f)
+    const [,a,b]=E.sample(s,f-s.start)
+    assert.equal(Math.hypot(a[0]-b[0],a[1]-b[1]),distance)
+  }
+})

@@ -11,11 +11,11 @@
 <body>
 <main id="studio">
 <header><div class="brand"><b class="logo">◩</b> PREVIS FIRST</div>
-<nav><button id="demo">Example</button><button id="new">New project</button><button id="open">Open JSON</button><button id="save">Save JSON ↓</button><button id="print" class="gold">Print / PDF</button></nav></header>
+<nav><button id="demo">Last Light</button><button id="crossing">60s fight</button><button id="new">New project</button><button id="open">Open JSON</button><button id="save">Save JSON ↓</button><button id="print" class="gold">Print / PDF</button></nav></header>
 <input id="file" type="file" accept=".json,application/json" hidden>
 <input id="image" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 <div class="heading"><div><div class="eyebrow" id="summary"></div><h1 id="title"></h1></div>
-<div class="tools"><button id="edit">Edit project</button><button id="pack">Export prompts ↓</button></div></div>
+<div class="tools"><button id="storyEdit">Story & cast</button><button id="edit">Edit JSON</button><button id="pack">Export prompts ↓</button></div></div>
 <section id="player">
 <div class="picture"><div id="frame"></div><div class="corner" id="counter"></div><button id="attach">+ Frame</button></div>
 <div class="plan"><div class="row"><span class="eyebrow">Blocking / top view</span><span class="mono" id="meter"></span></div>
@@ -31,7 +31,7 @@
 <div class="eyebrow">Carry into next frame</div><p id="exit"></p></article>
 </section>
 <section class="strip" id="strip" aria-label="Shot picker"></section>
-<section class="review"><label>Shot decision<select id="state"><option>Open</option><option>Approved</option><option>Retake</option></select></label><label class="notes">Review note<input id="note" placeholder="Describe one change and what must stay fixed."></label><span id="count" class="mono"></span></section>
+<section class="review"><label>Shot decision<select id="state"><option>Open</option><option>Approved</option><option>Retake</option></select></label><label class="notes">Review note<input id="note" placeholder="Describe one change and what must stay fixed."></label><button id="editBeat">Edit shot</button><button id="addBeat">+ Shot</button><span id="count" class="mono"></span></section>
 <div class="sub"><h2>Production checks</h2><span class="mono" id="status" role="status"></span></div>
 <section class="box"><div id="pipeline"></div><div class="review"><div class="notes" id="instruction"></div><button id="undo">Reopen stage</button><button class="gold" id="approve">Approve</button></div></section>
 <div class="sub"><h2>Story & references</h2><span class="mono">Private until you share a file</span></div>
@@ -41,6 +41,10 @@
 <footer>Previs First / 01 &nbsp; · &nbsp; Works offline. Save JSON before closing to keep edits, images and notes. Prints include your notes.</footer>
 </main>
 <div id="book"></div>
+<dialog id="forms">
+<div class="row"><h2 id="formTitle"></h2><button id="back">Cancel</button></div>
+<p id="formHelp"></p><form id="fields"></form><pre id="formErrors" role="alert"></pre>
+<button class="gold" id="submitEdit">Apply changes</button></dialog>
 <dialog id="editor"><div class="row"><h2>Edit project</h2><button id="cancel">Cancel</button></div>
 <p>Change the script, set, cast or shot keys here. Each key lists a local frame, camera [x, y, aim x, aim y, field of view], then [x, y] per cast member. Uploaded images are kept by shot ID and reference name. Applying resets approvals.</p>
 <textarea id="json" spellcheck="false" aria-label="Project JSON"></textarea><pre id="errors" role="alert"></pre><button id="apply" class="gold">Check & apply</button></dialog>
