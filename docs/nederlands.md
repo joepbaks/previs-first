@@ -4,6 +4,22 @@
 
 Met een paar bewegende stippen kun je al zien of twee personages echt dichter bij elkaar komen. Hetzelfde geldt voor de camera. Als er een pilaar voor je acteur staat, kun je eerst de route aanpassen. Daar heb je nog geen videomodel voor nodig.
 
+## Begin met je idee in ChatGPT of Claude
+
+Geef de assistent toegang tot deze repo en gebruik de startzin hieronder. Als de assistent geen bestanden kan openen, geef dan [AGENTS.md](../AGENTS.md), de [keuzehulp](routing.md), de [tien productiefasen](production.md) en de gekozen gidsen mee.
+
+> Lees AGENTS.md in joepbaks/previs-first en volg docs/routing.md en docs/production.md. Lees de gidsen die bij mijn idee passen. Werk in het Nederlands. Vertaal de lessen naar mijn publiek en situatie. Geef me één voorstel met tijdsindeling, eindbeeld en twee concrete risico’s die je wilt testen. Wacht op mijn verhaalkeuze. Mijn idee is …
+
+| Je wilt maken | Wat je assistent toepast |
+|---|---|
+| Een episch animegevecht | [Anime](playbooks/anime.md) en [gevechtsregie](playbooks/battle.md). Leg de lege arena vast. Laat zien welke optie iemand na elke klap verliest. Controleer de afstand in de [gevechtsroute](https://joepbaks.github.io/previs-first/#crossing). |
+| Een realistisch gesprek op het werk | [Realisme](playbooks/realism.md) en [dialoog](playbooks/dialogue.md). Kies één herkenbare handeling uit het beroep. Laat de luisteraar reageren vóór die beweegt. [Speel het accountantsvoorbeeld af](https://joepbaks.github.io/previs-first/#accounting) of lees [de scène](accounting.md). |
+| Een stille anime | [Anime](playbooks/anime.md). Een blik, een kleine beweging van de hand en een lege stoel kunnen de hele scène dragen. |
+
+De tien fasen zijn **01 briefing, 02 script, 03 ontwerp, 04 omgeving, 05 beweging, 06 storyboard, 07 proef, 08 montage, 09 geluid en 10 oplevering**. Je beoordeelt het werk na 02, 04, 05, 06 en 07. Houd die creatieve besluiten apart van een kostenakkoord. Bij een wijziging blijven eerdere keuzes geldig voor zover ze nog kloppen.
+
+Met Node 22 of hoger maakt `node tools/start.cjs mijn-film` in een lokale kopie de tien mappen aan, met een briefing en lege logboeken. De privémap `projects/mijn-film/` valt buiten Git. Houd de werkversie, besluiten en open punten bij in `STATUS.md`. Deel alleen [algemene lessen met een fictief voorbeeld](../CONTRIBUTING.md).
+
 ## Probeer het in twee minuten
 
 1. Kies **60s fight** en klik op **19** in de tijdlijn. Druk op **Play**. Het getal boven de plattegrond gaat op 38, 39 en 40 seconden van 12 naar 8 naar 4 meter. De witte pijl is de camera. Het lichte vlak geeft de kijkhoek aan.

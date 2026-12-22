@@ -1,5 +1,7 @@
 # Copyable production prompts
 
+For each prompt, apply [the ten phases](production.md) and [select the right guides](routing.md). For worked directions, use the [anime grip](playbooks/anime.md), [battle pilot](playbooks/battle.md), [photorealistic still](playbooks/realism.md) or [synchronised dialogue](playbooks/dialogue.md). Substitute the actual actors, props, timing and risks. Keep these instructions with the current review decision.
+
 Use one block at a time. Replace bracketed fields. Keep the approved brief, a small selected reference set and the latest decisions in the same conversation. A new assistant can follow [AGENTS.md](../AGENTS.md). Attach the [starter JSON](../templates/starter.json) and [format guide](project-format.md) if the assistant cannot read this repository.
 
 ## 1 · Turn the idea into a beat sheet

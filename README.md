@@ -4,6 +4,20 @@
 
 [**Open the studio**](https://joepbaks.github.io/previs-first/) · [Download the offline app](https://github.com/joepbaks/previs-first/releases/latest/download/previs-first.html) · [Read the sample PDF](examples/last-light.pdf) · [Nederlandse uitleg](docs/nederlands.md)
 
+## Start with the film you want to make
+
+Use [one production method](docs/production.md) with five human reviews. [Choose the guides](docs/routing.md) for the look and the action. A conversation can be drawn, a chase can feel documentary, and the same checks can travel between professions.
+
+| Brief | Guides | Try it |
+|---|---|---|
+| An epic anime battle | [Anime](docs/playbooks/anime.md) + [Battle](docs/playbooks/battle.md) | [Play the fight](https://joepbaks.github.io/previs-first/#crossing) and measure the run before adding effects. |
+| A realistic scene between accountants | [Realism](docs/playbooks/realism.md) + [Dialogue](docs/playbooks/dialogue.md) | [Play the office scene](https://joepbaks.github.io/previs-first/#accounting) and see when the colleague decides to stay. |
+| A silent anime short | [Anime](docs/playbooks/anime.md) | Time the eyes, hand and sleeve separately in the bus example. |
+
+**Using ChatGPT, Claude or another assistant?** Give it access to this repository and start with the prompt below. [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) lead to the same instructions. If it cannot open links, supply the files directly.
+
+> Read AGENTS.md in joepbaks/previs-first. Follow docs/routing.md and docs/production.md. Read the guides for my brief. Apply them to my setting, give me one timed story and final image, and name two things to test. Wait for my review. My idea is …
+
 [![Previs First showing a stormy lighthouse storyboard, a moving camera plan and a shot review](docs/studio.png)](https://joepbaks.github.io/previs-first/)
 
 ## See the problem in 30 seconds
@@ -29,17 +43,16 @@ The studio works locally. It sends no project data to a model or server. The hos
 |---|---|
 | [Last Light](examples/last-light.json) · [PDF](examples/last-light.pdf) | 18 seconds, six illustrated shots, one moving prop and a sound cue on frame 348 |
 | [The last crossing](examples/crossing.json) · [production notes](docs/case-study.md) | 60 seconds, 30 beats, two characters, a measured courtyard and moving camera. Uses stand-ins so you can study the blocking before adding art. |
+| [Before you go](examples/accounting.json) · [workplace rehearsal](docs/accounting.md) | 18 seconds, five beats, spoken Dutch cues and a return to the desk. Open the JSON in the studio to change the timing. |
 | [Two-shot starter](templates/starter.json) · [brief](templates/brief.md) | A small working plan and a blank production worksheet |
 | [Field guide](docs/field-guide.md) | Directing, cast and object design, clean plates, compositing, camera continuity, model comparison, sound and delivery |
 | [AI assistant instructions](AGENTS.md) · [prompt library](docs/prompts.md) | The review order and seven reusable prompts from script through sound |
-| [Continuity log](templates/continuity.csv) · [render ledger](templates/runs.csv) | Track object ownership, frame-level fixes, reference versions, quotes, actual spend and selected takes |
+| [Review log](templates/status.md) · [continuity](templates/continuity.csv) · [render ledger](templates/runs.csv) · [edit list](templates/edit.csv) | Track decisions, object ownership, quotes, actual spend and source frames through delivery |
 | [Project format](docs/project-format.md) | Frame boundaries, spatial coordinates, validation, image handling and CLI usage |
 
-## Use it with an assistant
+## Keep a production private
 
-Give your assistant this repository and a brief. For a local project, work in a private copy under `projects/`. That directory is ignored by Git.
-
-> Follow AGENTS.md. Help me make [idea] for [audience, aspect ratio, length]. Start with the story. Lock the cast and set, then build a valid Previs First JSON route from templates/starter.json. Show me the moving plan before generating frames. Review the PDF and quote a short pilot before spending video credits. Keep all my assets private.
+Use a private workspace. Optionally run `node tools/start.cjs my-film` in a checkout to create ten phase folders, a brief and clean logs under the Git-ignored `projects/my-film/`. Keep credentials, client assets and identifiable reviews out of contributions. [Share a reusable lesson](CONTRIBUTING.md) with a synthetic example.
 
 ## What the checks cover
 
@@ -55,7 +68,7 @@ node --test tests/*.test.cjs
 node tools/build.mjs --portable
 ```
 
-The build refreshes `data.js` from the three JSON files and writes `exports/previs-first.html`. The [browser check](.github/workflows/check.yml) also exercises importing, editing, review gates, playback, image attachment, mobile width and saving. It produces a sample PDF, two screenshots and a standalone file. [Contributions are welcome](CONTRIBUTING.md).
+The build refreshes `data.js` from the bundled projects and writes `exports/previs-first.html`. The [browser check](.github/workflows/check.yml) also exercises importing, editing, review gates, playback, image attachment, mobile width and saving. It produces a sample PDF, two screenshots and a standalone file. [Contributions are welcome](CONTRIBUTING.md).
 
 ## License and material
 

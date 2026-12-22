@@ -400,7 +400,8 @@ $('print').onclick=async()=>{
   await Promise.all([...$('book').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})))
   window.print()
 }
-load(location.hash==='#crossing'?seeds[2]:seeds[0])
+const exampleIndex = new Map([['#crossing', 2], ['#accounting', 3]])
+load(seeds[exampleIndex.get(location.hash) ?? 0])
 
 // A small form covers everyday edits. The JSON editor also exposes the whole set and custom keys.
 function modify(mode){

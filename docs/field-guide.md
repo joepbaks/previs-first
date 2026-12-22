@@ -1,5 +1,7 @@
 # The field guide
 
+Use [the ten phases](production.md) for production order and [the guide selector](routing.md) for style and scene. These seven chapters are craft notes. The first five rows below are the Studio reviews.
+
 Use this on a 6-second product loop, a dialogue scene or a one-minute chase. The decisions stay the same. The number of beats and references changes. A **beat** is a change the viewer needs to understand. Several beats can share one camera move. A **plate** is a clean view of the set, without the cast.
 
 | Review | Bring to the table | The question that releases the next step |
@@ -67,7 +69,7 @@ Attach frames under **+ Frame**. Click each beat and enter a decision and note. 
 
 ### A pilot you can learn from
 
-Choose a two- to four-second interval with anticipation, contact and follow-through. Obtain actual quotes for the inputs, model, duration, resolution, number of outputs and sound. Write a cap and stop rule. Compare two models only when the difference would change a decision. Give both the same input files and action, a comparable duration, framing and resolution, and the same scratch audio during review. Record unavoidable differences. Change one variable per retry.
+Choose the shortest useful interval. A contact may take two to four seconds including anticipation and follow-through. A conversation needs time for the cue, reply and reaction. Obtain actual quotes for the inputs, model, duration, resolution, number of outputs and sound. Write a cap and stop rule. Compare two models only when the difference would change a decision. Give both the same input files and action, a comparable duration, framing and resolution, and the same listening conditions. Preserve native sound when testing speech. Record unavoidable differences. Change one variable per retry.
 
 | Score the same clip at 1× and ½× | Fail condition |
 |---|---|

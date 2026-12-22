@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "title": "Before you go",
+  "format": "16:9",
+  "fps": 24,
+  "brief": "An 18-second fictional accounting team scene. Asking for a second look should feel ordinary.",
+  "script": "INT. SMALL OFFICE — DUSK. Inez stops at two matching references. Bas is heading out. She admits she is unsure. His keys go back into his pocket. They compare the entries together.",
+  "look": "Observed at standing height, soft west window and one desk lamp. Creased cuffs. Keep Inez left and Bas right. Fictional page and screen, no personal details.",
+  "sound": "Netherlands Dutch, two colleagues in one room. Inez has a quiet, dry mid voice. Bas has a lower airy voice. A vent, paper and one key ring. No score.",
+  "set": {
+    "name": "Office",
+    "size": [7,7],
+    "description": "Both stand north of the desk. A clear aisle leads east to the door. The operator stays south of the desk. One laptop at the west end. One printed invoice next to it. Two matching references on screen are added in post.",
+    "anchors": [["Desk",1.3,2.35,2.7,0.8],["Door",6.6,1.4,0.4,1.2],["Window",0,1.2,0.2,2.2]]
+  },
+  "cast": [
+    {"name":"Inez","design":"Short curls, blue cardigan. Holds the paper flat with her left palm. Right forefinger moves between rows."},
+    {"name":"Bas","design":"Glasses, grey coat over left elbow throughout. One ring of keys in right hand until pocketed."}
+  ],
+  "budget":{"cap":0,"still":0,"perSecond":0,"pilotSeconds":0,"pilots":0,"reserve":0},
+  "approved":0,
+  "shots":[
+    {
+      "id":"01","title":"Last check","frames":72,
+      "action":"Inez checks the paper against the laptop. Her finger stops. Bas walks east and slows when called.",
+      "camera":"Oblique wide from the south. Pan with Bas but keep both in frame.",
+      "audio":"Keys. At local f44 Inez calls once, ‘Bas?’",
+      "check":"Bas takes his final step only after hearing his name. Both people are visible.",
+      "exit":"Bas has stopped to the right. Inez still holds the sheet.",
+      "risk":false,
+      "keys":[[0,[3.9,6.3,2.9,2,52],[2,2],[3.2,2]],[44,[4.3,6.3,3.4,2,52],[2,2],[4.8,2]],[72,[4.4,6.3,3.6,2,52],[2,2],[5.2,2]]]
+    },
+    {
+      "id":"02","title":"Two rows","frames":96,
+      "transition":"Cut to Inez from the same side of the axis. Keep the office ambience continuous.",
+      "action":"Inez traces two rows on the screen with her right forefinger. She looks up at Bas.",
+      "camera":"Observe across the desk from the south-east, laptop back low in frame. Follow her eyes.",
+      "audio":"Off camera Bas at local f4, ‘Hm?’ Inez at f22, ‘Staat die factuur er nou twee keer in?’",
+      "check":"One page under her left hand. Bas stays by the door, outside the crop.",
+      "exit":"Inez looks right. Bas remains still.",
+      "risk":false,
+      "keys":[[0,[3.25,4.15,2,2,38],[2,2],[5.2,2]],[96,[3.25,4.15,2.15,2,38],[2,2],[5.2,2]]]
+    },
+    {
+      "id":"03","title":"The admission","frames":96,
+      "transition":"Return to the wide on her look. Both faces in three-quarter profile.",
+      "action":"Bas turns his head. Inez looks down, starts to nod, stops and admits her doubt. He waits for the full answer.",
+      "camera":"Hold both in the same wide shot. Let the glance reach him.",
+      "audio":"Local f8 Bas, ‘Dezelfde?’ At f44 Inez quietly, ‘Ik twijfel.’ Leave her last syllable clear.",
+      "check":"Only the speaker mouths each line. No step towards the desk yet. The gap stays 3.2 m.",
+      "exit":"Inez watches Bas. He still holds the keys.",
+      "risk":true,
+      "keys":[[0,[4.4,6.3,3.6,2,52],[2,2],[5.2,2]],[96,[4.4,6.3,3.6,2,52],[2,2],[5.2,2]]]
+    },
+    {
+      "id":"04","title":"Keys away","frames":96,
+      "action":"Bas pockets the keys on his right, then walks back alongside Inez. She shifts her gaze to the screen.",
+      "camera":"Wait for his first step. Move west and in with him, settling as he stops.",
+      "audio":"One muted key sound. Bas on the way back at local f40, ‘Laat eens zien.’ Three steps and coat rustle.",
+      "check":"Keys disappear into the right pocket before travel. No hand swap. Gap closes from 3.2 m to 0.9 m.",
+      "exit":"Bas beside Inez. Both lean towards the same screen.",
+      "risk":true,
+      "keys":[[0,[4.4,6.3,3.6,2,52],[2,2],[5.2,2]],[24,[4.4,6.3,3.6,2,52],[2,2],[5.2,2]],[60,[3.8,5.5,3.05,2,52],[2,2],[4.05,2]],[96,[3.25,4.65,2.45,2,52],[2,2],[2.9,2]]]
+    },
+    {
+      "id":"05","title":"Together","frames":72,
+      "action":"Inez indicates the second entry. Bas bends a little to read. Her grip on the paper eases.",
+      "camera":"Settle on both profiles above the laptop. Hold the last look at the screen.",
+      "audio":"Paper relaxes under her fingers. Room tone continues. No extra line.",
+      "check":"The coat stays on his left elbow. They are checking together. No conclusion about the invoice.",
+      "exit":"Two people reading, keys still pocketed.",
+      "risk":false,
+      "keys":[[0,[3.25,4.65,2.45,2,52],[2,2],[2.9,2]],[72,[3.25,4.65,2.45,2,52],[2,2],[2.9,2]]]
+    }
+  ]
+}
