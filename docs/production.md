@@ -55,6 +55,14 @@ For a series, copy the approved ending state into the next opening brief. Includ
 
 Write each reusable finding as **shot type → input change → observed effect and time → trade-off → evidence count → next test**. For example, if the coat matches but a dodge becomes unreadable, record both outcomes. The comparison only measures the effect of adding that reference set under those conditions. It cannot isolate the quality of the image generator.
 
+### Field note — reading a dodge in a wide shot
+
+**Observed in one pair.** Adding two identity portraits preserved a visible airborne phase. Both takes showed it. The defender moved before the impact effect in both, yet the silhouettes overlapped near contact. In one take the final positions clearly separated only after the splash. The delivered durations differed by a second despite identical duration settings. Facial acting was too small to judge reliably.
+
+**Review rule.** Check actual frame counts. Play at native speed from the start, then compare the last clear frame before contact in each take. Score reaction onset, clearance and contact separately. A safe end pose alone cannot establish that the dodge read clearly.
+
+**Hypothesis and next test.** A lateral exit across the frame may read better than motion toward the lens. Change only the exit direction in a matched pair. Pass if a viewer can see the target leave the strike path before contact and identify the landing point before debris covers it. Test facial identity separately in a closer shot.
+
 ## Decide what to spend
 
 Get the current quote for the accepted inputs, output, duration, resolution, sound, minimums, processing and extras. State the purpose, risk, price and unit per attempt, number of attempts, maximum total and remaining allowance. Require explicit permission for that scope before paid work. Track **both** attempts and money. Reserve pending jobs against the cap, look up their status after a timeout and reconcile actual charges before retrying. Keep job IDs private.
