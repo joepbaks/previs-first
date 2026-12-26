@@ -37,6 +37,12 @@ In the Studio, **Export prompts** starts with a design brief. **Blocking** appro
 - Keep [continuity](../templates/continuity.csv) for ownership, visibility, hand, damage and measured positions. For each edit row record source and film frame ranges with exclusive ends and frame rates. Use separate rows for sound that bridges a cut. Mark retimes, overlaps and transitions. A later reaction can come from an earlier source range. Play each natural action forward and verify the **film** has no unintended gaps or repetitions.
 - Compare actual takes with the board. A valid map cannot catch a swapped speaker or feet running in place. When an isolated correction is needed, preserve the untouched stream where possible. Verify it after export. Check nearby frames up to the next independently decodable boundary when encoding only part of a shot.
 
+### Compare takes before upscaling
+
+In the private review notes, record the beat and time, what was visible or audible, a possible cause, one change to test and a pass condition. Keep the reference take. Compare the same interval at delivery size, first muted for intent and physical cause, then with sound for timing and continuity. Use the existing rough cut or a low-cost preview within the approved scope. Record the chosen take and why. Mark missing picture or sound as unchecked.
+
+For a series, copy the approved ending state into the next opening brief. Include who knows what, injuries, props, damage, light direction and unfinished movement or sound. Note deliberate time jumps. Check the last and first shots together before commissioning new shots.
+
 ## Decide what to spend
 
 Get the current quote for the accepted inputs, output, duration, resolution, sound, minimums, processing and extras. State the purpose, risk, price and unit per attempt, number of attempts, maximum total and remaining allowance. Require explicit permission for that scope before paid work. Track **both** attempts and money. Reserve pending jobs against the cap, look up their status after a timeout and reconcile actual charges before retrying. Keep job IDs private.

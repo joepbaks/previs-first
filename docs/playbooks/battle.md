@@ -10,6 +10,22 @@ Write what each side needs, what ends the contest and what the audience knows be
 
 **Worked example · The line.** On a vast suspended sports deck, the first competitor to step beyond the white line loses. A heavy sprinter wins ground on the first rush but leaves two long braking grooves. The lighter rival notices. With one metre left, the rival invites the same rush, steps aside and lets the sprinter's momentum decide the match. End on the boot outside the line, then let the crowd react.
 
+### Proposed test · A projectile that only grows on screen
+
+A larger projectile can suggest depth while leaving the dodge unclear. Try this two-second exchange on a wet pier. A guard expects a direct hit. A thrower wants the guard to abandon the gate. Keep the gatepost and a painted stripe visible in the first pass.
+
+| Time | Body, path and decision | Evidence in the shot |
+|---|---|---|
+| 0–0.4 s | The thrower loads the back foot. The guard watches the wrist. | Hold a side view. The open gate is behind the guard. |
+| 0.4–0.8 s | The heel lifts, hips turn and the hand releases a bright metal disc. | The disc leaves the fingers and crosses the stripe. The arm follows through. |
+| 0.8–1.2 s | The guard spots the rim, plants and slips sideways. | The head clears the flight line before the rim passes. The coat trails behind. |
+| 1.2–1.5 s | The disc bites into the post. | See the edge lodge, then splinters fall. A single metallic knock lands on contact. |
+| 1.5–2 s | The guard looks back. The thrower is already moving through the gap. | Return to the gate and show the embedded disc and the empty lane together. |
+
+**Direction for the pilot.** Play the exchange in silhouette with a fixed camera. Track the release hand, rim, guard's nose and post. If the dodge reads late, move the plant earlier and keep the path fixed. Compare at normal speed without audio. Ask which opening the thrower wanted. Keep the timing if the answer is clear.
+
+**Second pass.** Try a brief tracking move after release. Settle before contact. For drawn action, test a directional smear between clear poses or a single contrast drawing at impact. Check that the release and the miss still read. For a glowing disc, let the same moving light cross the cheek, wet boards and post in travel order. Check that the shadow side stays readable. Carry the chipped post into the reverse angle. Leave a quiet beat after the knock so the next footstep reveals the escape.
+
 ## Cast & set · settle the arena before the close-ups
 
 1. **Draw the empty arena in metres.** Use a 14 × 10 m deck for this example. The contest runs from x=3 to 11 and y=3 to 7, with a safe apron beyond the line. Put a red mast east of the line and a bank of flags to the north. Mark the action lane, seams, obstructions and light direction. The [coordinate guide](../project-format.md) puts north at the top.

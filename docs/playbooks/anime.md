@@ -8,6 +8,16 @@ Tell the story in three thumbnails. Show what someone wants, the instant they de
 
 **Worked example · The spare seat.** A student sees a classmate she has been avoiding board the bus. Her sketchbook occupies the last empty seat. She draws it onto her lap. End on the patch of sunlight where the book was, with the classmate still standing. We understand the invitation. The answer can wait.
 
+### Acting under pressure
+
+For each turning point, write one line on the beat card per character. **I expect … / I notice … / I decide … / the viewer sees …** Give the two performers different information. Specify who sees the cue first and what the other person misreads. For a creature, use a change of balance, ear angle or wing position that fits its anatomy.
+
+**Proposed test · The ferry.** A courier smiles at a rival to bluff confidence. A mooring rope snaps behind the rival. The courier's eyes jump past the rival while the smile holds. The smile drops as the courier releases the prize to catch the rope. The rival reaches for the prize, then follows the courier's gaze. Hold the wide shot long enough to see the prize roll away.
+
+- **Blocking.** Give the glance room in the direction of the rope. Use a close-up if the change of attention disappears at phone size. Cut back wide to reveal the cost. Mark where the camera starts, what motivates the move and when it settles.
+- **Frames.** Save the last confident pose, the first involuntary tell and the committed action. Reserve the most detailed drawings for the grip change. Let the loose sleeve finish after the wrist stops. Record any new rope burn, torn cuff and lost prop in the next shot and episode.
+- **Pilot.** Mute the take and ask what the courier saw and why the prize was lost. If the reach looks accidental, change only when the eyes move. Compare both takes at speed. A held smile works if the eyes betray it. Keep a deliberate hold through interpolation and final export.
+
 ## Cast & set · make a small visual rulebook
 
 | Lock | What to draw and compare |

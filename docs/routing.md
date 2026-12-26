@@ -4,7 +4,7 @@ Read [the production method](production.md) once. Identify **how it should look*
 
 | Layer | Pick when the brief needs… | Open | Apply on the first pass |
 |---|---|---|---|
-| Look | Drawn characters, cel shading, anime or expressive held poses | [Anime](playbooks/anime.md) | Define the readable silhouette and where stillness gives way to motion. |
+| Look | Drawn characters, cel shading, anime or expressive held poses | [Anime](playbooks/anime.md) | Show a readable silhouette, the cue that changes a decision and where stillness gives way to motion. |
 | Look | Photorealism, handheld observation, real people at work or a lived-in location | [Realism](playbooks/realism.md) | Give each person a task and place the camera where someone could follow it. |
 | Action | A battle, chase, rivalry, power exchange or a difficult physical reversal | [Battle](playbooks/battle.md) | Identify the goal, landmark, shrinking gap and the cost of an action. |
 | Performance | An exchange where the answer, pause, voice identity or lip sync changes the story | [Dialogue](playbooks/dialogue.md) | Assign the words, intention, listener reaction and cue to move on. |
