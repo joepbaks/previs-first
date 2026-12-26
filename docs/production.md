@@ -43,6 +43,18 @@ In the private review notes, record the beat and time, what was visible or audib
 
 For a series, copy the approved ending state into the next opening brief. Include who knows what, injuries, props, damage, light direction and unfinished movement or sound. Note deliberate time jumps. Check the last and first shots together before commissioning new shots.
 
+### Test whether reference images help a shot
+
+**Proposed test.** Use this when a team needs to decide whether to prepare references for a recurring shot type. Skip the comparison when a deliverable already requires a specific source frame.
+
+1. **Define success first.** For example, a courier recognises a rival and ducks under a swinging beam. The viewer must identify both people after they cross and see the head clear the beam before it passes. Judge identity and movement separately. A beautiful still can hide a missed action.
+2. **Change one input.** Keep names and descriptions in both prompts. A uses text alone. B adds one identity image per performer and only the image bindings required by the tool. Keep location, camera, timing, generator version, settings, attempt count and seed when supported fixed within each pair. Record any forced differences. A starting frame, a pose guide or replacing names with images asks a different question.
+3. **Check the references.** Note face visibility, costume accuracy, angle, crop, lighting, background and style fit before seeing results. If B fails, a later approved C can replace the images while holding the text and reference roles fixed. Match the crop and pose when testing detail quality. Different images may change several properties at once.
+4. **Review blind.** Shuffle the pair, hide filenames and watch muted at normal speed. Record the first visible success or failure with timestamps before revealing the inputs. Check the same moment frame by frame, then review audio separately. Keep ties, blocked runs and missing evidence distinct. Count failed attempts in cost and reliability, never as visual quality scores.
+5. **Decide what transfers.** One pair supports a take choice. Repeat with new paired seeds and a second scene before adopting a default. Recheck after a generator change. Keep model IDs, images, actual settings, costs and run IDs in the private log.
+
+Write each reusable finding as **shot type → input change → observed effect and time → trade-off → evidence count → next test**. For example, if the coat matches but a dodge becomes unreadable, record both outcomes. The comparison only measures the effect of adding that reference set under those conditions. It cannot isolate the quality of the image generator.
+
 ## Decide what to spend
 
 Get the current quote for the accepted inputs, output, duration, resolution, sound, minimums, processing and extras. State the purpose, risk, price and unit per attempt, number of attempts, maximum total and remaining allowance. Require explicit permission for that scope before paid work. Track **both** attempts and money. Reserve pending jobs against the cap, look up their status after a timeout and reconcile actual charges before retrying. Keep job IDs private.
