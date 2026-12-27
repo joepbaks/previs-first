@@ -63,6 +63,14 @@ Write each reusable finding as **shot type → input change → observed effect 
 
 **Hypothesis and next test.** A lateral exit across the frame may read better than motion toward the lens. Change only the exit direction in a matched pair. Pass if a viewer can see the target leave the strike path before contact and identify the landing point before debris covers it. Test facial identity separately in a closer shot.
 
+### Pace and camera position in fast combat
+
+**Blind preference in the same pair.** The reviewer preferred the text-only take for more movement and a faster feel. The attacker was airborne around 4 s versus 5.5 s with portraits. Both takes followed the same camera brief. One pair cannot tell us whether portraits slowed the action or whether changing angles would help.
+
+**Plan for frequent, readable actions.** Mark each change in the fight that a viewer can describe at normal speed (launch, dodge, miss, counter). Track time to first threat, the longest gap between actions and the actual beat count over the delivered runtime. For longer comparisons, actions per minute = 60 × readable actions / seconds. Count simultaneous events separately only if viewers can identify both. Camera moves, cuts and particles add no actions by themselves. Keep a brief hold when it makes contact or a decision clear.
+
+**Camera test.** Lock the choreography and timing in a rough cut. Compare a continuous spectator view with a spectator wide, a low tracking angle at launch and a return to the wide before contact. Preserve screen direction and a shared landmark. Prefer the moving coverage only if it feels faster in a blind review and viewers can still tell who moved first, where the strike landed and whether it missed.
+
 ## Decide what to spend
 
 Get the current quote for the accepted inputs, output, duration, resolution, sound, minimums, processing and extras. State the purpose, risk, price and unit per attempt, number of attempts, maximum total and remaining allowance. Require explicit permission for that scope before paid work. Track **both** attempts and money. Reserve pending jobs against the cap, look up their status after a timeout and reconcile actual charges before retrying. Keep job IDs private.
