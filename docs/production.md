@@ -75,6 +75,8 @@ Write each reusable finding as **shot type → input change → observed effect 
 
 **Portrait repeat.** The same timed prompt with two portrait references retained all six planned cuts within one frame. Both runs requested seven seconds at 24 fps. The portrait run delivered 193 frames versus 169 for text alone, with the extra time in the final shot. The attacker ran before jumping in the portrait run and was already airborne at two seconds in the other. Compare the same time window for pace and review the full ending separately. One pair cannot establish that references caused either difference.
 
+**Environment continuity across six takes.** Four takes with a location reference repeated a pair of trees and a ruined facade more clearly than the two without it. The take with three location angles made the bridge layout clear from above, but its final wide shot made the hit hard to read. One sample per setup cannot establish a causal effect. Check the source views first. A window lost its stone tracery in one supplied angle. Score landmark recurrence, relative positions and contact visibility separately. Compare the same seven seconds at native speed in shuffled order, then inspect complete endings and sound. Keep the mapping private until the reviewer votes.
+
 ## Decide what to spend
 
 Get the current quote for the accepted inputs, output, duration, resolution, sound, minimums, processing and extras. State the purpose, risk, price and unit per attempt, number of attempts, maximum total and remaining allowance. Require explicit permission for that scope before paid work. Track **both** attempts and money. Reserve pending jobs against the cap, look up their status after a timeout and reconcile actual charges before retrying. Keep job IDs private.
