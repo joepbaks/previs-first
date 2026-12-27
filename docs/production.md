@@ -71,6 +71,8 @@ Write each reusable finding as **shot type → input change → observed effect 
 
 **Camera test.** Lock the choreography and timing in a rough cut. Compare a continuous spectator view with a spectator wide, a low tracking angle at launch and a return to the wide before contact. Preserve screen direction and a shared landmark. Prefer the moving coverage only if it feels faster in a blind review and viewers can still tell who moved first, where the strike landed and whether it missed.
 
+**Seven-shot trial.** In one seven-second text-only render, six hard cuts landed within one frame of their requested times at 24 fps. The dodge read clearly, but the following overhead angle showed a landing on cracked paving without a distinct fist strike. Score timing and choreography separately. On the next pass, keep all six cuts fixed and change only the landing. Frame the fist against intact stone, show contact, then let the cracks spread. Check whether a viewer can describe what broke the ground at normal speed.
+
 ## Decide what to spend
 
 Get the current quote for the accepted inputs, output, duration, resolution, sound, minimums, processing and extras. State the purpose, risk, price and unit per attempt, number of attempts, maximum total and remaining allowance. Require explicit permission for that scope before paid work. Track **both** attempts and money. Reserve pending jobs against the cap, look up their status after a timeout and reconcile actual charges before retrying. Keep job IDs private.
