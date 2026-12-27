@@ -73,6 +73,8 @@ Write each reusable finding as **shot type → input change → observed effect 
 
 **Seven-shot trial.** In one seven-second text-only render, six hard cuts landed within one frame of their requested times at 24 fps. The dodge read clearly, but the following overhead angle showed a landing on cracked paving without a distinct fist strike. Score timing and choreography separately. On the next pass, keep all six cuts fixed and change only the landing. Frame the fist against intact stone, show contact, then let the cracks spread. Check whether a viewer can describe what broke the ground at normal speed.
 
+**Portrait repeat.** The same timed prompt with two portrait references retained all six planned cuts within one frame. Both runs requested seven seconds at 24 fps. The portrait run delivered 193 frames versus 169 for text alone, with the extra time in the final shot. The attacker ran before jumping in the portrait run and was already airborne at two seconds in the other. Compare the same time window for pace and review the full ending separately. One pair cannot establish that references caused either difference.
+
 ## Decide what to spend
 
 Get the current quote for the accepted inputs, output, duration, resolution, sound, minimums, processing and extras. State the purpose, risk, price and unit per attempt, number of attempts, maximum total and remaining allowance. Require explicit permission for that scope before paid work. Track **both** attempts and money. Reserve pending jobs against the cap, look up their status after a timeout and reconcile actual charges before retrying. Keep job IDs private.
